@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STAR-X | Build. Chat. Grow.</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#05060a;color:white}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:20px 5%}
+  nav h2{letter-spacing:3px} nav h2 span{color:#00aaff}
+  nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
+  .btn{background:#00aaff;color:#000;padding:10px 20px;border-radius:30px;font-weight:bold;text-decoration:none}
+  header{text-align:center;padding:70px 20px}
+  header h1{font-size:60px;letter-spacing:5px;margin-top:15px}
+  header h1 span{color:#00aaff}
+  header p{color:#aaa;margin:20px 0 30px;font-size:18px;line-height:1.6}
+  .logo{width:200px;max-width:80%;border-radius:20px}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;padding:40px 5%}
+  .card{background:#11131c;padding:30px;border-radius:20px;border:1px solid #222}
+  .card h3{margin-bottom:10px} .card p{color:#aaa;line-height:1.6}
+  .about{padding:60px 5%;text-align:center}
+  .about p{color:#aaa;max-width:650px;margin:15px auto;line-height:1.7}
+  .waitlist{background:#00aaff;color:#000;text-align:center;padding:60px 20px;border-radius:20px;margin:20px 5%}
+  .waitlist input{padding:12px;border:none;border-radius:30px;width:260px;max-width:90%}
+  .waitlist button{padding:12px 20px;border:none;border-radius:30px;background:#000;color:#fff;font-weight:bold;cursor:pointer}
+  footer{text-align:center;padding:30px;color:#555;font-size:13px}
+  @media(max-width:700px){.grid{grid-template-columns:1fr} header h1{font-size:42px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <h2>STAR<span>-X</span></h2>
+  <div><a href="#products">Products</a><a href="#about">About</a><a href="#join" class="btn">Join</a></div>
+</nav>
+
+<header>
+  <img src="logo.png" class="logo" alt="STAR-X Logo">
+  <h1>STAR<span>-X</span></h1>
+  <p>Build. Chat. Grow.<br>Your business, online in one day.</p>
+  <a href="#join" class="btn">Get Early Access →</a>
+  <p style="font-size:13px;margin-top:15px">Website + AI Chatbot + App — All in One</p>
+</header>
+
+<section id="products" class="grid">
+  <div class="card"><h3>💬 STAR-X Chat</h3><p>AI chatbot for WhatsApp, Instagram & Website. Answers customers 24/7, even when you sleep.</p></div>
+  <div class="card"><h3>🌐 STAR-X Sites</h3><p>Type your business info, get a clean website in minutes. No coding needed.</p></div>
+  <div class="card"><h3>📱 STAR-X App</h3><p>One dashboard for all your chats, orders & customers. Everything in one place.</p></div>
+</section>
+
+<section id="about" class="about">
+  <h2>What is STAR-X?</h2>
+  <p>STAR-X is a tech company built from scratch, for the world. We make simple tools for any business — from a small shop to a big brand — to go online fast, talk to customers with AI, and grow.</p>
+  <p>No complicated software. No big budget needed. Just STAR-X.</p>
+</section>
+
+<section id="join" class="waitlist">
+  <h2>Join STAR-X Early</h2>
+  <p style="margin:10px 0 20px">Be first to try STAR-X Chat when we launch.</p>
+  <input type="email" id="email" placeholder="Your email">
+  <button onclick="join()">Join Waitlist</button>
+  <p id="msg" style="margin-top:15px;font-weight:bold"></p>
+</section>
+
+<footer>© 2026 STAR-X. Built from scratch. All rights reserved.</footer>
+
+<script>
+function join(){
+  let e = document.getElementById('email').value;
+  let m = document.getElementById('msg');
+  if(!e || !e.includes('@')){ m.innerText = "Enter a real email gang"; return; }
+  m.innerText = "Welcome to STAR-X! We got you " + e;
+}
+</script>
+</body>
+</html>
