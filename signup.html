@@ -91,7 +91,7 @@ function createMember(){
   if(p1 !== p2){ msg.innerText = "Passwords don't match"; return; }
   if(p1.length < 6){ msg.innerText = "Password must be 6+ characters"; return; }
   let starId = "STAR-" + Math.floor(1000 + Math.random()*9000);
-  let member = {name,user,email,phone,county,role,skill,starId,joined:new Date().toLocaleDateString()};
+  let member = {name,user,email,phone,county,role,skill,starId,joined:new Date().toLocaleDateString(),pass:p1};
   localStorage.setItem('starx_member', JSON.stringify(member));
   let res = document.getElementById('result');
   res.style.display = "block";
