@@ -113,11 +113,14 @@ function showJobs(){
 }
 
 function takeJob(i, btn){
-  btn.innerText = "Request Sent! STAR-X will contact you on WhatsApp";
+  function takeJob(i, btn){
+  let job = jobs[i];
+  let myNumber = "254180916314"; 
+  let msg = "Hi STAR-X! I want to take this job:%0A%0A" + job.title + "%0APrice: $" + job.budget + "%0A%0A: ";
+  window.open("https://wa.me/" + myNumber + "?text=" + msg, "_blank");
+  btn.innerText = "Request Sent! Check WhatsApp";
   btn.classList.add('taken');
-  btn.disabled = true;
-  alert("STAR-X: You requested: " + jobs[i].title + "\n\nNext: STAR-X will send you the client details on WhatsApp. Do the work, send it, get paid.");
-}
+  }
 
 function postJob(){
   let t = document.getElementById('title').value;
