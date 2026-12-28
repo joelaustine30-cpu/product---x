@@ -3,56 +3,108 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pay | STAR-X</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#05060a;color:white}nav{display:flex;justify-content:space-between;padding:20px 5%}nav h2 span{color:#00aaff}nav a{color:white;text-decoration:none;margin-left:15px}.wrap{max-width:550px;margin:20px auto;padding:0 5% 50px}.card{background:#11131c;padding:22px;border-radius:20px;border:1px solid #222;margin-top:15px}select,input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px solid #333;background:#05060a;color:white}.btn{display:block;text-align:center;padding:14px;border-radius:30px;background:#00ff88;color:#000;text-decoration:none;font-weight:bold;margin-top:12px;border:none;width:100%;cursor:pointer;font-size:16px}.btn3{background:#ffcc00;color:#000}.num{font-size:24px;font-weight:bold;color:#00ff88}</style>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#05060a;color:white}nav{display:flex;justify-content:space-between;padding:20px 5%}nav h2 span{color:#00aaff}nav a{color:white;text-decoration:none;margin-left:15px}.wrap{max-width:580px;margin:20px auto;padding:0 5% 50px}.card{background:#11131c;padding:22px;border-radius:20px;border:1px solid #222;margin-top:15px}select,input,textarea{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px solid #333;background:#05060a;color:white}.btn{display:block;text-align:center;padding:14px;border-radius:30px;background:#00ff88;color:#000;text-decoration:none;font-weight:bold;margin-top:12px;border:none;width:100%;cursor:pointer;font-size:16px}.btn3{background:#ffcc00;color:#000}.num{font-size:24px;font-weight:bold;color:#00ff88}.tab{display:flex;gap:10px}.tab button{flex:1;padding:13px;border-radius:30px;border:1px solid #333;background:#11131c;color:white;cursor:pointer;font-weight:bold}.tab button.active{background:#00aaff;border-color:#00aaff}</style>
 </head>
 <body>
 <nav><h2>STAR<span>-X</span></h2><div><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a></div></nav>
 <div class="wrap">
-<h1>💰 Pay STAR-X - Real M-PESA</h1><p style="color:#aaa;margin:8px 0">Pay with REAL M-PESA app, you will get REAL SMS from Safaricom.</p>
+<h1>💰 Pay STAR-X - Safe Escrow</h1>
+<p style="color:#aaa;margin:8px 0">Your money is SAFE. STAR-X holds it until your job is done. No scam.</p>
 
+<div class="tab">
+<button id="tabClient" class="active" onclick="showTab('client')">👤 I Want Job Done (Client)</button>
+<button id="tabWorker" onclick="showTab('worker')">💼 I Want To Work (Worker)</button>
+</div>
+
+<!-- CLIENT ESCROW -->
+<div id="clientBox">
 <div class="card">
-<h3>1. What are you paying for?</h3>
-<select id="service" onchange="setPrice()">
-<option value="Membership">⭐ Membership - Ksh 500</option>
+<h3>👤 Client - Pay For Your Job (Escrow)</h3>
+<p style="color:#aaa;font-size:13px;margin:8px 0">Example: You want a Website. You pay STAR-X. We find a worker. When job is done & you approve, we pay worker. If not done, you get refund.</p>
+<label>What job do you want done?</label>
+<select id="cService">
 <option value="Website">🌐 Website - Ksh 2,500</option>
 <option value="Logo">🎨 Logo - Ksh 800</option>
 <option value="Chatbot">🤖 Chatbot - Ksh 3,000</option>
-<option value="Job Fee">💼 Job Fee - Ksh 300</option>
-<option value="Other">✨ Other / Custom</option>
+<option value="Poster / Design">🖼️ Poster / Design - Ksh 500</option>
+<option value="Custom Job">✨ Custom Job</option>
 </select>
-<label style="font-size:13px;color:#aaa">Amount (Ksh)</label>
-<input type="number" id="amount" value="500">
+<label>Describe your job</label>
+<textarea id="cDesc" rows="2" placeholder="e.g. I need a website for my boutique in Eldoret, with WhatsApp button..."></textarea>
+<label>Your Name</label>
+<input type="text" id="cName" placeholder="Your full name">
+<label>Your WhatsApp Number</label>
+<input type="tel" id="cPhone" placeholder="e.g. 0725...">
+<label>Amount to Pay / Deposit (Ksh)</label>
+<input type="number" id="cAmount" value="2500">
 </div>
 
 <div class="card" style="border-color:#4CAF50">
-<h3>🟢 2. Pay in REAL M-PESA App</h3>
+<h3>🟢 Pay to STAR-X Escrow via M-PESA</h3>
 <p style="color:#aaa;font-size:14px;line-height:1.8;margin:10px 0">
 1. Open <b style="color:white">M-PESA App / *334#</b><br>
 2. Send Money to: <span class="num">0725057393</span> <button onclick="copyNum()" style="background:#222;color:white;border:none;padding:5px 12px;border-radius:20px;cursor:pointer">Copy</button><br>
-3. Name: <b style="color:white">STAR-X</b><br>
-4. Amount: <b style="color:#00ff88">Ksh <span id="showAmt">500</span></b><br>
-5. Enter your REAL M-PESA PIN in M-PESA app<br>
-6. You will get REAL SMS from Safaricom ✅
+3. Amount: <b style="color:#00ff88">Ksh <span id="cShowAmt">2500</span></b><br>
+4. You get REAL SMS from Safaricom ✅<br>
+5. Money STAYS with STAR-X until job is done 🔒
 </p>
-<button class="btn" style="background:#4CAF50;color:white" onclick="iPaid()">I Have Paid in M-PESA →</button>
+<button class="btn" style="background:#4CAF50;color:white" onclick="clientPaid()">I Have Paid - Send Job to STAR-X →</button>
+</div>
+</div>
+
+<!-- WORKER -->
+<div id="workerBox" style="display:none">
+<div class="card">
+<h3>💼 Worker - Pay Membership / Job Fee</h3>
+<select id="wService">
+<option value="Membership">⭐ Membership - Ksh 500</option>
+<option value="Job Fee">💼 Job Fee - Ksh 300</option>
+</select>
+<label>Amount (Ksh)</label>
+<input type="number" id="wAmount" value="500">
+</div>
+<div class="card" style="border-color:#00aaff">
+<h3>🟢 Pay via M-PESA</h3>
+<p style="color:#aaa;font-size:14px;line-height:1.8">Send Money to: <span class="num">0725057393</span><br>Amount: <b style="color:#00ff88">Ksh <span id="wShowAmt">500</span></b></p>
+<button class="btn" style="background:#00aaff;color:white" onclick="workerPaid()">I Have Paid →</button>
+</div>
 </div>
 
 <div class="card" id="proofBox" style="display:none;border-color:#ffcc00">
-<h3>✅ 3. Send Proof</h3>
-<p style="color:#aaa;font-size:14px;margin:8px 0">Click below, it will open WhatsApp with your payment details already written. Just attach your M-PESA SMS screenshot.</p>
+<h3>✅ Send Proof</h3>
+<p style="color:#aaa;font-size:14px">Attach your M-PESA SMS screenshot in WhatsApp.</p>
 <a id="waBtn" href="#" class="btn btn3">Send Proof on WhatsApp →</a>
+</div>
+
+<div class="card">
+<h3>🔒 How Escrow Protects You</h3>
+<p style="color:#aaa;font-size:14px;line-height:1.8">1. Client pays STAR-X (money held)<br>2. Worker does job<br>3. Client approves ✅<br>4. STAR-X releases 85% to Worker, keeps 15%<br>5. If job fails, Client gets refund</p>
 </div>
 </div>
 <script>
-function setPrice(){ let s=document.getElementById('service').value; let p={"Membership":500,"Website":2500,"Logo":800,"Chatbot":3000,"Job Fee":300,"Other":500}; document.getElementById('amount').value=p[s]; document.getElementById('showAmt').innerText=p[s]; }
-document.getElementById('amount').addEventListener('input', function(){ document.getElementById('showAmt').innerText = this.value; });
-function copyNum(){ navigator.clipboard.writeText('0725057393'); alert('Number 0725057393 copied! Open M-PESA now'); }
-function iPaid(){
-  let amt=document.getElementById('amount').value; let srv=document.getElementById('service').value;
-  if(!amt || amt<10){ alert("Enter amount"); return; }
+function showTab(t){
+  document.getElementById('clientBox').style.display = t==='client' ? 'block' : 'none';
+  document.getElementById('workerBox').style.display = t==='worker' ? 'block' : 'none';
+  document.getElementById('tabClient').classList.toggle('active', t==='client');
+  document.getElementById('tabWorker').classList.toggle('active', t==='worker');
+  document.getElementById('proofBox').style.display='none';
+}
+document.getElementById('cAmount').addEventListener('input', function(){ document.getElementById('cShowAmt').innerText=this.value; });
+document.getElementById('wAmount').addEventListener('input', function(){ document.getElementById('wShowAmt').innerText=this.value; });
+function copyNum(){ navigator.clipboard.writeText('0725057393'); alert('0725057393 copied!'); }
+function clientPaid(){
+  let amt=document.getElementById('cAmount').value; let srv=document.getElementById('cService').value; let desc=document.getElementById('cDesc').value; let name=document.getElementById('cName').value; let phone=document.getElementById('cPhone').value;
+  if(!amt||!name||!phone){ alert("Fill Name, Phone and Amount gang"); return; }
+  document.getElementById('proofBox').style.display='block';
+  let msg="Hi STAR-X, I am a CLIENT, I want a job done! 🔒 ESCROW\n\nName: "+name+"\nPhone: "+phone+"\nJob: "+srv+"\nDetails: "+desc+"\nAmount Paid: Ksh "+amt+"\nTo: 0725057393 (STAR-X Escrow)\n\nI have attached my M-PESA SMS. Please hold my money until job is done.";
+  document.getElementById('waBtn').href="https://wa.me/254725057393?text="+encodeURIComponent(msg);
+  document.getElementById('proofBox').scrollIntoView({behavior:'smooth'});
+}
+function workerPaid(){
+  let amt=document.getElementById('wAmount').value; let srv=document.getElementById('wService').value;
   let m=JSON.parse(localStorage.getItem('starx_member')); let id=m?m.starId:"Guest";
   document.getElementById('proofBox').style.display='block';
-  let msg="Hi STAR-X, I just paid! ✅\n\nAmount: Ksh "+amt+"\nFor: "+srv+"\nMy STAR-X ID: "+id+"\n\nI have attached my M-PESA SMS screenshot:";
+  let msg="Hi STAR-X, I am a WORKER, I just paid! ✅\n\nFor: "+srv+"\nAmount: Ksh "+amt+"\nMy STAR-X ID: "+id+"\n\nAttached M-PESA SMS:";
   document.getElementById('waBtn').href="https://wa.me/254725057393?text="+encodeURIComponent(msg);
   document.getElementById('proofBox').scrollIntoView({behavior:'smooth'});
 }
