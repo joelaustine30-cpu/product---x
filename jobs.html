@@ -35,24 +35,20 @@ footer{text-align:center;padding:30px;color:#555;font-size:13px}
 </style>
 </head>
 <body>
-
 <nav>
 <h2>STAR<span>-X</span></h2>
 <div><a href="index.html">Home</a><a href="jobs.html">Jobs</a><a href="#post" class="btn">Post a Job</a></div>
 </nav>
-
 <header>
 <h1>STAR-X <span>JOBS</span></h1>
 <p>Need work done? Post it.<br>Need money? Take a job.<br>STAR-X is the middle man - safe for both sides.</p>
 </header>
-
 <div class="wrap">
 <div class="how">
 <div><b>1. CLIENT POSTS</b><br><br>Client pays STAR-X first. Money is safe.</div>
 <div><b>2. WORKER DOES</b><br><br>Worker takes job, does work, sends it.</div>
 <div><b>3. STAR-X PAYS</b><br><br>Client approves, STAR-X pays worker. STAR-X keeps 15%.</div>
 </div>
-
 <div class="box" id="post">
 <h3>📝 Post a Job - I Need Work Done</h3>
 <input type="text" id="title" placeholder="What do you need? e.g. I need a logo for my shop">
@@ -70,58 +66,40 @@ footer{text-align:center;padding:30px;color:#555;font-size:13px}
 <button class="btn" onclick="postJob()" style="width:100%">Post Job on STAR-X →</button>
 <p id="postMsg" style="margin-top:12px;font-weight:bold;color:#00ff88"></p>
 </div>
-
 <h3 style="margin-bottom:15px">🔥 Available Jobs - Take One & Earn</h3>
 <div class="grid" id="jobsList"></div>
-
 <div class="box" style="text-align:center;margin-top:30px">
 <h3>Want to be a STAR-X Worker?</h3>
 <p style="color:#aaa;margin:10px 0">Join 100+ workers. No CV needed. Just skill.</p>
-<a href="https://wa.me/254180916314?text=Hi STAR-X, I want to be a worker" class="btn">Join as Worker on WhatsApp</a>
-<p style="font-size:12px;color:#666;margin-top:10px">Change the number to YOUR WhatsApp number in the code</p>
+<a href="https://wa.me/254700000000?text=Hi STAR-X, I want to be a worker" class="btn">Join as Worker on WhatsApp</a>
 </div>
 </div>
-
 <footer>© 2026 STAR-X Jobs. STAR-X keeps 15% on every job. Safe for Client. Safe for Worker.</footer>
-
 <script>
+let myNumber = "254180916314";
 let jobs = [
 {title:"Logo for a Barber Shop",cat:"Design - Logo / Poster",budget:15,desc:"Need a clean black & gold logo for my barber shop in Makueni. Name: Fresh Cuts.",by:"Kevin - Makueni"},
 {title:"Simple Website for Boutique",cat:"Website",budget:50,desc:"Need 1 page website for clothes shop. Photos, prices, WhatsApp button.",by:"Mary - Nairobi"},
 {title:"Edit My TikTok Video",cat:"Video Editing",budget:10,desc:"Edit 1 min TikTok video, add captions and music. I will send clips.",by:"Brian - Machakos"},
 {title:"CV Writing",cat:"Writing / CV",budget:8,desc:"Need a professional CV for a driver job. I have my details ready.",by:"Ann - Kitui"},
 ];
-
 function showJobs(){
   let list = document.getElementById('jobsList');
   list.innerHTML = "";
-  jobs.forEach((j,i)=>{
+  jobs.forEach(function(j,i){
     let workerPay = (j.budget * 0.85).toFixed(2);
     let kes = Math.round(j.budget * 130);
     let workerKes = Math.round(workerPay * 130);
-    list.innerHTML += `
-    <div class="card">
-      <span class="tag">${j.cat}</span> <span class="tag">KES ${kes}</span>
-      <h3 style="margin-top:10px">${j.title}</h3>
-      <p>${j.desc}</p>
-      <p>Posted by: ${j.by}</p>
-      <div class="price">$${j.budget} total • You earn $${workerPay} (KES ${workerKes})</div>
-      <p style="font-size:12px;color:#888">STAR-X fee: 15% = $${(j.budget*0.15).toFixed(2)} - Client pays first, you get paid after approval</p>
-      <button class="take" id="btn${i}" onclick="takeJob(${i}, this)">Take This Job →</button>
-    </div>`;
+    list.innerHTML += '<div class="card"><span class="tag">'+j.cat+'</span> <span class="tag">KES '+kes+'</span><h3 style="margin-top:10px">'+j.title+'</h3><p>'+j.desc+'</p><p>Posted by: '+j.by+'</p><div class="price">$'+j.budget+' total - You earn $'+workerPay+' (KES '+workerKes+')</div><p style="font-size:12px;color:#888">STAR-X fee: 15% - Client pays first, you get paid after approval</p><button class="take" onclick="takeJob('+i+', this)">Take This Job -></button></div>';
   });
 }
-
 function takeJob(i, btn){
-  function takeJob(i, btn){
   let job = jobs[i];
-  let myNumber = "254180916314"; 
-  let msg = "Hi STAR-X! I want to take this job:%0A%0A" + job.title + "%0APrice: $" + job.budget + "%0A%0A: ";
-  window.open("https://wa.me/" + myNumber + "?text=" + msg, "_blank");
+  let msg = "Hi STAR-X! I want to take this job: " + job.title + " - Price $" + job.budget + " - My Name is: ";
+  window.open("https://wa.me/" + myNumber + "?text=" + encodeURIComponent(msg), "_blank");
   btn.innerText = "Request Sent! Check WhatsApp";
   btn.classList.add('taken');
-  }
-
+}
 function postJob(){
   let t = document.getElementById('title').value;
   let c = document.getElementById('category').value;
@@ -131,10 +109,9 @@ function postJob(){
   if(!t || !b || !n){ document.getElementById('postMsg').innerText = "Fill title, budget and your name/WhatsApp gang"; return; }
   jobs.unshift({title:t, cat:c, budget:Number(b), desc:d || "No extra details.", by:n});
   showJobs();
-  document.getElementById('postMsg').innerText = "Job posted! Workers can now see it. STAR-X will contact you when someone takes it.";
+  document.getElementById('postMsg').innerText = "Job posted! Workers can now see it.";
   document.getElementById('title').value=""; document.getElementById('budget').value=""; document.getElementById('desc').value=""; document.getElementById('name').value="";
 }
-
 showJobs();
 </script>
 </body>
