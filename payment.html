@@ -85,22 +85,13 @@ function showTab(t){
   document.getElementById('tabWorker').classList.toggle('active', t==='worker');
   document.getElementById('proofBox').style.display='none';
 }
-document.getElementById('cAmount').addEventListener('input', function(){ document.getElementById('cShowAmt').innerText=this.value; });
-document.getElementById('wAmount').addEventListener('input', function(){ document.getElementById('wShowAmt').innerText=this.value; });
+document.getElementById('cAmount').addEventListener('input', function(){ document.getElementById('cShowAmt').innerText=this.value; })
 function copyNum(){ navigator.clipboard.writeText('0725057393'); alert('0725057393 copied!'); }
 function clientPaid(){
   let amt=document.getElementById('cAmount').value; let srv=document.getElementById('cService').value; let desc=document.getElementById('cDesc').value; let name=document.getElementById('cName').value; let phone=document.getElementById('cPhone').value;
   if(!amt||!name||!phone){ alert("Fill Name, Phone and Amount gang"); return; }
   document.getElementById('proofBox').style.display='block';
   let msg="Hi STAR-X, I am a CLIENT, I want a job done! 🔒 ESCROW\n\nName: "+name+"\nPhone: "+phone+"\nJob: "+srv+"\nDetails: "+desc+"\nAmount Paid: Ksh "+amt+"\nTo: 0725057393 (STAR-X Escrow)\n\nI have attached my M-PESA SMS. Please hold my money until job is done.";
-  document.getElementById('waBtn').href="https://wa.me/254725057393?text="+encodeURIComponent(msg);
-  document.getElementById('proofBox').scrollIntoView({behavior:'smooth'});
-}
-function workerPaid(){
-  let amt=document.getElementById('wAmount').value; let srv=document.getElementById('wService').value;
-  let m=JSON.parse(localStorage.getItem('starx_member')); let id=m?m.starId:"Guest";
-  document.getElementById('proofBox').style.display='block';
-  let msg="Hi STAR-X, I am a WORKER, I just paid! ✅\n\nFor: "+srv+"\nAmount: Ksh "+amt+"\nMy STAR-X ID: "+id+"\n\nAttached M-PESA SMS:";
   document.getElementById('waBtn').href="https://wa.me/254725057393?text="+encodeURIComponent(msg);
   document.getElementById('proofBox').scrollIntoView({behavior:'smooth'});
 }
