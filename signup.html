@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join STAR-X | Create Membership</title>
+<link rel="manifest" href="manifest.json">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#05060a;color:white}
+nav{display:flex;justify-content:space-between;padding:20px 5%}
+nav h2 span{color:#00aaff}
+nav a{color:white;text-decoration:none;margin-left:15px}
+.wrap{max-width:500px;margin:20px auto;padding:0 5% 60px}
+.card{background:#11131c;padding:30px;border-radius:20px;border:1px solid #222}
+.card h1{text-align:center} .card h1 span{color:#00aaff}
+.card p{text-align:center;color:#aaa;margin:10px 0 20px;font-size:14px}
+label{font-size:13px;color:#aaa}
+input,select{width:100%;padding:13px;margin:6px 0 14px;border-radius:12px;border:1px solid #333;background:#05060a;color:white}
+.btn{width:100%;padding:14px;border:none;border-radius:30px;background:#00aaff;font-weight:bold;cursor:pointer;font-size:16px}
+.member-id{background:#00ff88;color:#000;padding:15px;border-radius:15px;text-align:center;font-weight:bold;margin-top:15px;display:none}
+</style>
+</head>
+<body>
+<nav><h2>STAR<span>-X</span></h2><div><a href="index.html">Home</a><a href="jobs.html">Jobs</a></div></nav>
+<div class="wrap">
+<div class="card">
+<h1>STAR-X <span>MEMBERSHIP</span></h1>
+<p>Create your STAR-X account. One account for Jobs, Chat, Sites.</p>
+
+<label>Full Name *</label>
+<input type="text" id="fullName" placeholder="e.g. Kevin Musyoka">
+
+<label>Choose Username *</label>
+<input type="text" id="username" placeholder="e.g. kevin_star">
+
+<label>Email *</label>
+<input type="email" id="email" placeholder="you@gmail.com">
+
+<label>WhatsApp Number *</label>
+<input type="text" id="phone" placeholder="0712 345 678">
+
+<label>County / Location *</label>
+<select id="county">
+<option>Makueni</option><option>Nairobi</option><option>Machakos</option><option>Kitui</option><option>Mombasa</option><option>Kisumu</option><option>Nakuru</option><option>Eldoret</option><option>Other</option>
+</select>
+
+<label>I am joining as *</label>
+<select id="role" onchange="showSkills()">
+<option value="Worker">Worker - I want to do jobs & earn</option>
+<option value="Client">Client - I want to post jobs & pay</option>
+<option value="Both">Both - I want to do & post jobs</option>
+</select>
+
+<div id="skillsBox">
+<label>Your Skills (if Worker)</label>
+<select id="skill">
+<option>Logo / Graphic Design</option><option>Website Building</option><option>Video Editing</option><option>Writing / CV</option><option>Chatbot / AI</option><option>Photography</option><option>Other</option>
+</select>
+</div>
+
+<label>Create Password *</label>
+<input type="password" id="pass" placeholder="Create a strong password">
+
+<label>Confirm Password *</label>
+<input type="password" id="pass2" placeholder="Repeat password">
+
+<button class="btn" onclick="createMember()">Create My STAR-X Membership →</button>
+<div id="result" class="member-id"></div>
+<p id="msg" style="color:#ff5555;text-align:center;margin-top:10px"></p>
+<p style="font-size:12px;margin-top:15px">By joining, you agree STAR-X keeps 15% on every job. Your details are safe with STAR-X.</p>
+</div>
+</div>
+<script>
+function showSkills(){
+  let r = document.getElementById('role').value;
+  document.getElementById('skillsBox').style.display = r === 'Client' ? 'none' : 'block';
+}
+function createMember(){
+  let name = document.getElementById('fullName').value.trim();
+  let user = document.getElementById('username').value.trim();
+  let email = document.getElementById('email').value.trim();
+  let phone = document.getElementById('phone').value.trim();
+  let county = document.getElementById('county').value;
+  let role = document.getElementById('role').value;
+  let skill = document.getElementById('skill').value;
+  let p1 = document.getElementById('pass').value;
+  let p2 = document.getElementById('pass2').value;
+  let msg = document.getElementById('msg');
+  if(!name || !user || !email || !phone || !p1){ msg.innerText = "Fill all * fields gang"; return; }
+  if(p1 !== p2){ msg.innerText = "Passwords don't match"; return; }
+  if(p1.length < 6){ msg.innerText = "Password must be 6+ characters"; return; }
+  let starId = "STAR-" + Math.floor(1000 + Math.random()*9000);
+  let member = {name,user,email,phone,county,role,skill,starId,joined:new Date().toLocaleDateString()};
+  localStorage.setItem('starx_member', JSON.stringify(member));
+  let res = document.getElementById('result');
+  res.style.display = "block";
+  res.innerHTML = "🎉 WELCOME TO STAR-X!<br><br>Your STAR-X ID: " + starId + "<br>Name: " + name + "<br>Username: @" + user + "<br>Role: " + role + "<br><br>Your membership is saved on this phone. Screenshot this!";
+  msg.innerText = "";
+  let myNumber = "254700000000"; // CHANGE TO YOUR NUMBER
+  let text = "NEW STAR-X MEMBER!%0A%0AID: " + starId + "%0AName: " + name + "%0AUsername: @" + user + "%0AEmail: " + email + "%0APhone: " + phone + "%0ACounty: " + county + "%0ARole: " + role + "%0ASkill: " + skill;
+  setTimeout(function(){ window.open("https://wa.me/" + myNumber + "?text=" + text, "_blank"); }, 1000);
+}
+</script>
+</body>
+</html>
