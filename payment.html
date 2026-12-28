@@ -3,50 +3,67 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pay | STAR-X</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#05060a;color:white}nav{display:flex;justify-content:space-between;padding:20px 5%}nav h2 span{color:#00aaff}nav a{color:white;text-decoration:none;margin-left:15px}.wrap{max-width:550px;margin:20px auto;padding:0 5% 50px}.card{background:#11131c;padding:22px;border-radius:20px;border:1px solid #222;margin-top:15px}.num{font-size:26px;font-weight:bold;color:#00ff88;letter-spacing:1px}.btn{display:block;text-align:center;padding:13px;border-radius:30px;background:#00ff88;color:#000;text-decoration:none;font-weight:bold;margin-top:12px}.btn2{background:#00aaff;color:white}.btn3{background:#ffcc00;color:#000}</style>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#05060a;color:white}nav{display:flex;justify-content:space-between;padding:20px 5%}nav h2 span{color:#00aaff}nav a{color:white;text-decoration:none;margin-left:15px}.wrap{max-width:550px;margin:20px auto;padding:0 5% 50px}.card{background:#11131c;padding:22px;border-radius:20px;border:1px solid #222;margin-top:15px}select,input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px solid #333;background:#05060a;color:white}.num{font-size:26px;font-weight:bold;color:#00ff88}.btn{display:block;text-align:center;padding:14px;border-radius:30px;background:#00ff88;color:#000;text-decoration:none;font-weight:bold;margin-top:12px;border:none;width:100%;cursor:pointer;font-size:16px}.btn2{background:#00aaff;color:white}.btn3{background:#ffcc00;color:#000}</style>
 </head>
 <body>
 <nav><h2>STAR<span>-X</span></h2><div><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a></div></nav>
 <div class="wrap">
-<h1>💰 Pay STAR-X</h1><p style="color:#aaa;margin:8px 0">Pay for Website, Logo, Membership, or Job Fee. Fast & Secure.</p>
+<h1>💰 Pay STAR-X</h1><p style="color:#aaa;margin:8px 0">Choose what you are paying for, enter amount, pay in 30 seconds.</p>
 
 <div class="card">
-<h3>🟢 1. M-PESA - Send Money</h3>
-<p style="color:#aaa;font-size:14px;margin:8px 0">Go to M-PESA > Send Money > Enter Number > Enter Amount</p>
-<p>Number:</p><p class="num">0725057393 </p>
-<p style="color:#aaa;font-size:13px;margin-top:5px">Name: STAR-X</p>
-<button class="btn" onclick="copyNum()">Copy Number</button>
+<h3>1. What are you paying for?</h3>
+<select id="service" onchange="setPrice()">
+<option value="Membership">⭐ Membership - Ksh 500</option>
+<option value="Website">🌐 Website - Ksh 2,500</option>
+<option value="Logo">🎨 Logo Design - Ksh 800</option>
+<option value="Chatbot">🤖 Chatbot - Ksh 3,000</option>
+<option value="Job Fee">💼 Job Fee - Ksh 300</option>
+<option value="Other">✨ Other / Custom</option>
+</select>
+<h3 style="margin-top:10px">2. Amount (Ksh)</h3>
+<input type="number" id="amount" value="500" placeholder="Enter amount e.g. 500">
+<button class="btn" onclick="showPay()">Continue to Pay →</button>
+</div>
+
+<div class="card" id="payBox" style="display:none;border-color:#00ff88">
+<h3>✅ Pay Ksh <span id="showAmount">500</span> via M-PESA</h3>
+<p style="color:#aaa;font-size:14px;margin:10px 0;line-height:1.8">
+1. Go to <b>M-PESA > Send Money</b><br>
+2. Number: <b style="color:#00ff88">0725057393 </b> <button onclick="copyNum()" style="background:#222;color:white;border:none;padding:5px 10px;border-radius:20px;cursor:pointer">Copy</button><br>
+3. Amount: <b style="color:#00ff88">Ksh <span id="showAmount2">500</span></b><br>
+4. Enter M-PESA PIN & Send
+</p>
+<p style="color:#aaa;font-size:13px">For: <b id="showService">Membership</b> | Your ID: <b id="showId">-</b></p>
+<a id="waBtn" href="#" class="btn btn3">Send Proof on WhatsApp →</a>
 </div>
 
 <div class="card">
-<h3>🟢 2. M-PESA - Till Number</h3>
-<p style="color:#aaa;font-size:14px;margin:8px 0">Go to M-PESA > Lipa Na M-PESA > Buy Goods > Enter Till</p>
-<p>Till Number:</p><p class="num">123456</p>
-<button class="btn" onclick="copyTill()">Copy Till Number</button>
+<h3>🟢 Till Number Option</h3>
+<p style="color:#aaa;font-size:14px">Lipa Na M-PESA > Buy Goods > Till: <b style="color:#00ff88">123456</b></p>
+</div>
 </div>
 
-<div class="card">
-<h3>🔴 3. Airtel Money</h3>
-<p style="color:#aaa;font-size:14px;margin:8px 0">Airtel Money > Send Money</p>
-<p>Number:</p><p class="num">0180916314 </p>
-</div>
-
-<div class="card">
-<h3>🌍 4. PayPal / Card - International</h3>
-<p style="color:#aaa;font-size:14px;margin:8px 0">For people outside Kenya</p>
-<p>PayPal:</p><p class="num" style="font-size:18px">yourname@paypal.com</p>
-<a href="https://paypal.me/yourname" class="btn btn2">Pay with PayPal →</a>
-</div>
-
-<div class="card" style="border-color:#ffcc00">
-<h3>✅ After You Pay</h3>
-<p style="color:#aaa;font-size:14px;margin:8px 0">Send screenshot + your STAR-X ID on WhatsApp so we confirm in 2 mins</p>
-<a href="https://wa.me/254180916314text=Hi STAR-X, I just paid. My STAR-X ID is:" class="btn btn3">Send Payment Proof on WhatsApp →</a>
-</div>
-</div>
 <script>
-function copyNum(){ navigator.clipboard.writeText('0725057393'); alert('Number copied! Go to M-PESA'); }
-function copyTill(){ navigator.clipboard.writeText('123456'); alert('Till copied! Go to M-PESA'); }
+function setPrice(){
+  let s = document.getElementById('service').value;
+  let prices = {"Membership":500,"Website":2500,"Logo":800,"Chatbot":3000,"Job Fee":300,"Other":500};
+  document.getElementById('amount').value = prices[s];
+}
+function showPay(){
+  let amt = document.getElementById('amount').value;
+  let srv = document.getElementById('service').value;
+  if(!amt || amt < 10){ alert("Enter amount gang, e.g. 500"); return; }
+  document.getElementById('payBox').style.display = 'block';
+  document.getElementById('showAmount').innerText = amt;
+  document.getElementById('showAmount2').innerText = amt;
+  document.getElementById('showService').innerText = srv;
+  let m = JSON.parse(localStorage.getItem('starx_member'));
+  let id = m ? m.starId : "Guest";
+  document.getElementById('showId').innerText = id;
+  document.getElementById('waBtn').href = "https://wa.me/254180916314?text=" + encodeURIComponent("Hi STAR-X, I just paid Ksh " + amt + " for " + srv + ". My STAR-X ID is " + id + ". Here is my screenshot:");
+  document.getElementById('payBox').scrollIntoView({behavior:'smooth'});
+}
+function copyNum(){ navigator.clipboard.writeText('0725057393'); alert('Number copied!'); }
 </script>
 </body>
 </html>
