@@ -128,5 +128,23 @@ function postJob(){
 }
 showJobs();
 </script>
+  <script>
+let currentFilter = 'all';
+function filterJobs(cat){
+  currentFilter = cat;
+  // Find jobs list and re-filter
+  let allJobs = JSON.parse(localStorage.getItem('starx_jobs') || '[]');
+  let list = document.getElementById('jobsList');
+  if(!list) return;
+  list.innerHTML = '';
+  allJobs.filter(j => currentFilter==='all' || (j.cat && j.cat.includes(currentFilter))).forEach(function(j,i){
+    let div = document.createElement('div');
+    div.style.cssText = 'background:#fff;padding:15px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.05)';
+    div.innerHTML = '<b>'+j.title+'</b><br><span style="color:#666;font-size:13px">'+j.cat+' • Ksh '+j.budget+'</span><br><p style="font-size:14px">'+j.desc+'</p>';
+    list.appendChild(div);
+  });
+  if(list.innerHTML==='') list.innerHTML = '<p style="text-align:center;color:#999">No jobs in this category yet.</p>';
+}
+  </script>
 </body>
 </html>
