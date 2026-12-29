@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STAR-X Admin - Escrow</title>
+<style>body{margin:0;background:#0b0e14;color:#fff;font-family:Arial;padding:15px}
+.card{background:#11131c;border:1px solid #222;padding:15px;border-radius:15px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:22px} .green{color:#00ff88} .blue{color:#00aaff} .red{color:#ff4444}
+button{padding:10px 14px;border:0;border-radius:20px;font-weight:bold;cursor:pointer;margin-right:8px}
+.release{background:#00ff88} .refund{background:#ff4444;color:#fff} .hold{background:#333;color:#fff}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0b0e14;color:#fff;margin:6px 0}
+</style></head><body>
+
+<div class="top"><h1>👑 STAR-X ADMIN<br><span style="font-size:13px;color:#aaa">Escrow Control - Only You</span></h1>
+<button class="hold" onclick="logout()">Logout</button></div>
+
+<div class="card">
+<h3>💰 Today Profit</h3>
+<p>Held: <b class="blue" id="held">Ksh 0</b> | Released: <b class="green" id="released">Ksh 0</b> | Your 15%: <b class="green" id="profit">Ksh 0</b></p>
+</div>
+
+<div class="card">
+<h3>➕ Add New Payment (When Client Pays)</h3>
+<input id="job" placeholder="Job Title e.g. Logo for Shop">
+<input id="client" placeholder="Client Name">
+<input id="worker" placeholder="Worker Name">
+<input id="amount" type="number" placeholder="Amount Ksh e.g. 2500">
+<button class="release" onclick="addJob()">Add To Escrow 🔒</button>
+</div>
+
+<div id="list"></div>
+<p style="text-align:center;color:#666;font-size:12px">STAR-X Admin • Auto-logout after 1 min for safety</p>
+
+<script>
+let jobs = JSON.parse(localStorage.getItem('starx_escrow')||'[]');
+function save(){localStorage.setItem('starx_escrow',JSON.stringify(jobs)); render();}
+function addJob(){
+  let j=document.getElementById('job').value, c=document.getElementById('client').value, w=document.getElementById('worker').value, a=Number(document.getElementById('amount').value);
+  if(!j||!a) return alert('Add job + amount');
+  jobs.unshift({job:j,client:c,worker:w,amount:a,status:'HELD',date:new Date().toLocaleString()});
+  save(); alert('Added to Escrow 🔒');
+}
+function release(i){
+  if(!confirm('Release to worker? Worker gets 85%, you keep 15%')) return;
+  jobs[i].status='RELEASED'; save();
+}
+function refund(i){
+  if(!confirm('Refund to client?')) return;
+  jobs[i].status='REFUNDED'; save();
+}
+function render(){
+  let held=0,rel=0,profit=0,html='';
+  jobs.forEach((j,i)=>{
+    let workerPay=Math.round(j.amount*0.85), myCut=j.amount-workerPay;
+    if(j.status=='HELD') held+=j.amount;
+    if(j.status=='RELEASED'){rel+=j.amount; profit+=myCut;}
+    html+=`<div class="card"><b>${j.job}</b> - <span class="${j.status=='HELD'?'blue':j.status=='RELEASED'?'green':'red'}">${j.status}</span><br>
+    Client: ${j.client} | Worker: ${j.worker}<br>
+    Amount: Ksh ${j.amount} | Worker Gets: Ksh ${workerPay} | You Keep: Ksh ${myCut}<br>
+    <small style="color:#888">${j.date}</small><br><br>
+    ${j.status=='HELD'?`<button class="release" onclick="release(${i})">✅ RELEASE to Worker</button><button class="refund" onclick="refund(${i})">↩ REFUND to Client</button>`:''}</div>`;
+  });
+  document.getElementById('list').innerHTML=html||'<p style="text-align:center;color:#888">No jobs yet. Add first payment above.</p>';
+  document.getElementById('held').innerText='Ksh '+held;
+  document.getElementById('released').innerText='Ksh '+rel;
+  document.getElementBy -1
+  document.getElementById('profit').innerText='Ksh '+profit;
+}
+function logout(){localStorage.removeItem('starx_member'); location.href='login.html';}
+render();
+
+// 1 MIN AUTO LOGOUT
+let TIMEOUT=1*60*1000, timer;
+function resetTimer(){clearTimeout(timer); localStorage.setItem('starx_last_active',Date.now()); timer=setTimeout(()=>{alert("🔒 Logged out after 1 min for safety"); logout();},TIMEOUT);}
+['click','mousemove','keypress','scroll','touchstart'].forEach(e=>document.addEventListener(e,resetTimer,true));
+resetTimer();
+</script></body></html>
