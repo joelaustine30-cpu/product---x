@@ -73,4 +73,30 @@ let TIMEOUT=1*60*1000, timer;
 function resetTimer(){clearTimeout(timer); localStorage.setItem('starx_last_active',Date.now()); timer=setTimeout(()=>{alert("🔒 Logged out after 1 min for safety"); logout();},TIMEOUT);}
 ['click','mousemove','keypress','scroll','touchstart'].forEach(e=>document.addEventListener(e,resetTimer,true));
 resetTimer();
-</script></body></html>
+</script>
+  <!-- STAR-X AUTO LOGOUT - 1 MIN SAFETY -->
+<script>
+let TIMEOUT = 1 * 60 * 1000;
+let timer;
+function resetTimer(){
+  clearTimeout(timer);
+  localStorage.setItem('starx_last_active', Date.now());
+  timer = setTimeout(logoutUser, TIMEOUT);
+}
+function logoutUser(){
+  localStorage.removeItem('starx_member');
+  localStorage.removeItem('starx_last_active');
+  alert("🔒 For your safety, you were logged out after 1 min of no activity. Please login again to see your money.");
+  window.location.href = "login.html";
+}
+['click','mousemove','keypress','scroll','touchstart'].forEach(e => {
+  document.addEventListener(e, resetTimer, true);
+});
+let last = localStorage.getItem('starx_last_active');
+if(last && (Date.now() - Number(last) > TIMEOUT)){
+  logoutUser();
+}
+resetTimer();
+</script>
+</body>
+</html>
