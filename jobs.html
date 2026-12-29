@@ -72,6 +72,13 @@ footer{text-align:center;padding:30px;color:#555;font-size:13px}
 <button class="btn" onclick="postJob()" style="width:100%">Post Job on STAR-X →</button>
 <p id="postMsg" style="margin-top:12px;font-weight:bold;color:#00ff88"></p>
 </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:15px">
+<button onclick="filterJobs('all')" style="padding:8px 14px;border-radius:20px;border:1px solid #111;background:#111;color:#fff">All</button>
+<button onclick="filterJobs('Design')" style="padding:8px 14px;border-radius:20px;border:1px solid #ddd">🎨 Design</button>
+<button onclick="filterJobs('Website')" style="padding:8px 14px;border-radius:20px;border:1px solid #ddd">💻 Website</button>
+<button onclick="filterJobs('Video')" style="padding:8px 14px;border-radius:20px;border:1px solid #ddd">🎬 Video</button>
+<button onclick="filterJobs('Writing')" style="padding:8px 14px;border-radius:20px;border:1px solid #ddd">✍️ Writing</button>
+  </div>
 <h3 style="margin-bottom:15px">🔥 Available Jobs - Take One & Earn</h3>
 <div class="grid" id="jobsList"></div>
 <div class="box" style="text-align:center;margin-top:30px">
@@ -85,7 +92,8 @@ footer{text-align:center;padding:30px;color:#555;font-size:13px}
 let myNumber = "254180916314";
 let jobs = [
 {title:"Logo for a Barber Shop",cat:"Design - Logo / Poster",budget:15,desc:"Need a clean black & gold logo for my barber shop in Makueni. Name: Fresh Cuts.",by:"Kevin - Makueni"},
-{title:"Simple Website for Boutique",cat:"Website",budget:50,desc:"Need 1 page website for clothes shop. Photos, prices, WhatsApp button.",by:"Mary - Nairobi"},
+  let currentFilter = 'all';
+function filterJobs(cat){ currentFilter = cat; showJobs(); }
 {title:"Edit My TikTok Video",cat:"Video Editing",budget:10,desc:"Edit 1 min TikTok video, add captions and music. I will send clips.",by:"Brian - Machakos"},
 {title:"CV Writing",cat:"Writing / CV",budget:8,desc:"Need a professional CV for a driver job. I have my details ready.",by:"Ann - Kitui"},
 ];
