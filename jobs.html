@@ -98,7 +98,6 @@ let jobs = [
 {title:"Data Entry - 100 Rows", cat:"Data Entry", budget:1000, desc:"Type 100 rows from photos into Excel sheet.", name:"Boss"},
 {title:"Manage Instagram Page", cat:"Social Media", budget:3000, desc:"Post 3 times per week for 1 month. Captions + hashtags.", name:"Boss"},
 {title:"Logo for a Barber Shop",cat:"Design - Logo / Poster",budget:15,desc:"Need a clean black & gold logo for my barber shop in Makueni. Name: Fresh Cuts.",by:"Kevin - Makueni"}
-function filterJobs(cat){ currentFilter = cat; showJobs(); }
 {title:"Edit My TikTok Video",cat:"Video Editing",budget:10,desc:"Edit 1 min TikTok video, add captions and music. I will send clips.",by:"Brian - Machakos"},
 {title:"CV Writing",cat:"Writing / CV",budget:8,desc:"Need a professional CV for a driver job. I have my details ready.",by:"Ann - Kitui"},
 ];
@@ -106,6 +105,7 @@ function showJobs(){
   let list = document.getElementById('jobsList');
   list.innerHTML = "";
   jobs.forEach(function(j,i){
+    jobs.filter(j => currentFilter==='all' || j.cat.includes(currentFilter)).forEach(function(j,i){
     let workerPay = (j.budget * 0.85).toFixed(2);
     let kes = Math.round(j.budget * 130);
     let workerKes = Math.round(workerPay * 130);
