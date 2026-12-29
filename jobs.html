@@ -91,8 +91,7 @@ footer{text-align:center;padding:30px;color:#555;font-size:13px}
 <script>
 let myNumber = "254180916314";
 let jobs = [
-{title:"Logo for a Barber Shop",cat:"Design - Logo / Poster",budget:15,desc:"Need a clean black & gold logo for my barber shop in Makueni. Name: Fresh Cuts.",by:"Kevin - Makueni"},
-  let currentFilter = 'all';
+{title:"Logo for a Barber Shop",cat:"Design - Logo / Poster",budget:15,desc:"Need a clean black & gold logo for my barber shop in Makueni. Name: Fresh Cuts.",by:"Kevin - Makueni"}
 function filterJobs(cat){ currentFilter = cat; showJobs(); }
 {title:"Edit My TikTok Video",cat:"Video Editing",budget:10,desc:"Edit 1 min TikTok video, add captions and music. I will send clips.",by:"Brian - Machakos"},
 {title:"CV Writing",cat:"Writing / CV",budget:8,desc:"Need a professional CV for a driver job. I have my details ready.",by:"Ann - Kitui"},
@@ -129,7 +128,6 @@ function postJob(){
 showJobs();
 </script>
   <script>
-let currentFilter = 'all';
 function filterJobs(cat){
   currentFilter = cat;
   // Find jobs list and re-filter
@@ -146,5 +144,19 @@ function filterJobs(cat){
   if(list.innerHTML==='') list.innerHTML = '<p style="text-align:center;color:#999">No jobs in this category yet.</p>';
 }
   </script>
+  <!-- REAL SEARCH + FILTER - CLEAN -->
+<div style="background:#f0f7ff;padding:15px;border-radius:12px;margin:10px 0;text-align:center">
+<b>🌍 Search Real Jobs Online</b><br>
+<input id="realSearch" placeholder="e.g. logo design..." style="padding:10px;width:70%;border-radius:20px;border:1px solid #ddd">
+<button onclick="searchRealJobs()" style="padding:10px 16px;border-radius:20px;background:#111;color:#fff;border:none">Search 🔍</button>
+</div>
+<script>
+let currentFilter = 'all';
+function filterJobs(cat){ currentFilter = cat; showJobs(); }
+function searchRealJobs(){
+  let q = document.getElementById('realSearch').value || 'online jobs';
+  window.open('https://www.google.com/search?q='+encodeURIComponent(q+' site:upwork.com OR site:fiverr.com'), '_blank');
+}
+</script>
 </body>
 </html>
