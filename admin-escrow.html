@@ -9,7 +9,25 @@ button{padding:10px 14px;border:0;border-radius:20px;font-weight:bold;cursor:poi
 .release{background:#00ff88} .refund{background:#ff4444;color:#fff} .hold{background:#333;color:#fff}
 input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0b0e14;color:#fff;margin:6px 0}
 </style></head><body>
-
+<!-- ADMIN PASSWORD LOCK -->
+<script>
+let ADMIN_PASS = "STARX2026";
+let check = sessionStorage.getItem('starx_admin_ok');
+if(check !== "yes"){
+  let p = prompt("🔒 STAR-X ADMIN ONLY\nEnter Admin Password:");
+  if(p !== ADMIN_PASS){
+    alert("❌ Wrong password! Access denied.");
+    window.location.href = "index.html";
+    throw new Error("Blocked");
+  } else {
+    sessionStorage.setItem('starx_admin_ok', "yes");
+  }
+}
+</script>
+<div style="background:#11131c;padding:15px;border-radius:15px;margin-bottom:12px;display:flex;align-items:center;gap:12px">
+<div style="width:50px;height:50px;background:#00aaff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px">👑</div>
+<div><b style="font-size:18px">BOSS - STAR-X Admin</b><br><span style="color:#00ff88;font-size:13px">● Online • Owner Only</span><br><span style="color:#aaa;font-size:12px">M-PESA: 0725057393</span></div>
+</div>
 <div class="top"><h1>👑 STAR-X ADMIN<br><span style="font-size:13px;color:#aaa">Escrow Control - Only You</span></h1>
 <button class="hold" onclick="logout()">Logout</button></div>
 
