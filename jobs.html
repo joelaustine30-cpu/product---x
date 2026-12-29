@@ -101,10 +101,10 @@ let jobs = [
 {title:"Edit My TikTok Video",cat:"Video Editing",budget:10,desc:"Edit 1 min TikTok video, add captions and music. I will send clips.",by:"Brian - Machakos"},
 {title:"CV Writing",cat:"Writing / CV",budget:8,desc:"Need a professional CV for a driver job. I have my details ready.",by:"Ann - Kitui"},
 ];
+  let currentFilter = 'all';
 function showJobs(){
   let list = document.getElementById('jobsList');
   list.innerHTML = "";
-  jobs.forEach(function(j,i){
     jobs.filter(j => currentFilter==='all' || j.cat.includes(currentFilter)).forEach(function(j,i){
     let workerPay = (j.budget * 0.85).toFixed(2);
     let kes = Math.round(j.budget * 130);
@@ -142,7 +142,6 @@ showJobs();
 </div>
 <script>
 let currentFilter = 'all';
-function filterJobs(cat){ currentFilter = cat; showJobs(); }
 function searchRealJobs(){
   let q = document.getElementById('realSearch').value || 'online jobs';
   window.open('https://www.google.com/search?q='+encodeURIComponent(q+' site:upwork.com OR site:fiverr.com'), '_blank');
