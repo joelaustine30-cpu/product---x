@@ -1,151 +1,121 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#00aaff">
-<link rel="apple-touch-icon" href="logo.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="mobile-web-app-capable" content="yes">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STAR-X Jobs | Find Work. Post Work.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HustleHub - Jobs</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#05060a;color:white}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 5%}
-nav h2{letter-spacing:3px} nav h2 span{color:#00aaff}
-nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px}
-.btn{background:#00aaff;color:#000;padding:10px 20px;border-radius:30px;font-weight:bold;text-decoration:none;border:none;cursor:pointer}
-header{text-align:center;padding:40px 20px}
-header h1{font-size:44px} header h1 span{color:#00aaff}
-header p{color:#aaa;margin:15px 0;line-height:1.6}
-.wrap{max-width:1000px;margin:auto;padding:0 5% 60px}
-.box{background:#11131c;padding:25px;border-radius:20px;border:1px solid #222;margin-bottom:30px}
-.box h3{margin-bottom:15px}
-.box input,.box select,.box textarea{width:100%;padding:12px;margin-bottom:12px;border-radius:12px;border:1px solid #333;background:#05060a;color:white}
-.box textarea{height:80px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.card{background:#11131c;padding:22px;border-radius:20px;border:1px solid #222}
-.card h3{margin-bottom:8px}
-.card p{color:#aaa;font-size:14px;line-height:1.6;margin-bottom:10px}
-.price{font-size:22px;font-weight:bold;color:#00ff88;margin:10px 0}
-.tag{display:inline-block;background:#1e2a3a;padding:5px 10px;border-radius:20px;font-size:12px;margin-right:5px}
-.take{width:100%;padding:12px;border:none;border-radius:30px;background:#00aaff;font-weight:bold;cursor:pointer;margin-top:10px}
-.taken{background:#333 !important;color:#888 !important}
-.how{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:20px 0}
-.how div{background:#11131c;padding:20px;border-radius:15px;text-align:center}
-.how b{color:#00aaff}
-footer{text-align:center;padding:30px;color:#555;font-size:13px}
-@media(max-width:700px){.grid,.how{grid-template-columns:1fr} header h1{font-size:32px}}
+body{font-family:Arial;background:#f2f2f2;margin:0;padding:10px}
+.card{background:white;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 5px #0001}
+button{padding:10px 14px;border:0;border-radius:8px;background:#25D366;color:white;font-weight:bold;cursor:pointer;margin:3px}
+input,select{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+.filterBtn.active{background:#111}
+img{max-width:100%;border-radius:8px}
+a{color:#25D366;font-weight:bold;text-decoration:none}
+.small{color:#666;font-size:13px}
 </style>
 </head>
 <body>
-<nav>
-<h2>STAR<span>-X</span></h2>
-<div><a href="index.html">Home</a><a href="jobs.html">Jobs</a><a href="#post" class="btn">Post a Job</a></div>
-</nav>
-<header>
-<h1>STAR-X <span>JOBS</span></h1>
-<p>Need work done? Post it.<br>Need money? Take a job.<br>STAR-X is the middle man - safe for both sides.</p>
-</header>
-<div class="wrap">
-<div class="how">
-<div><b>1. CLIENT POSTS</b><br><br>Client pays STAR-X first. Money is safe.</div>
-<div><b>2. WORKER DOES</b><br><br>Worker takes job, does work, sends it.</div>
-<div><b>3. STAR-X PAYS</b><br><br>Client approves, STAR-X pays worker. STAR-X keeps 15%.</div>
+<a href="index.html">⬅ Home</a>
+<h2>🔥 Jobs - HustleHub Kenya</h2>
+
+<div class="card">
+<b>🔒 Escrow Dashboard</b><br>
+<span class="small">Held: <b id="held">0 KES</b> | You Earned (15%): <b id="earned">0 KES</b> | Paid to Workers (85%): <b id="paid">0 KES</b> | Wallet: <b id="wallet">0 KES</b></span>
 </div>
-<div class="box" id="post">
-<h3>📝 Post a Job - I Need Work Done</h3>
-<input type="text" id="title" placeholder="What do you need? e.g. I need a logo for my shop">
-<select id="category">
-<option>Design - Logo / Poster</option>
-<option>Website</option>
-<option>Chatbot / AI</option>
-<option>Video Editing</option>
-<option>Writing / CV</option>
-<option>Other</option>
-</select>
-<input type="number" id="budget" placeholder="Your Budget in $ - e.g. 15">
-<textarea id="desc" placeholder="Describe the job... what do you want exactly?"></textarea>
-<input type="text" id="name" placeholder="Your Name + WhatsApp Number">
-<button class="btn" onclick="postJob()" style="width:100%">Post Job on STAR-X →</button>
-<p id="postMsg" style="margin-top:12px;font-weight:bold;color:#00ff88"></p>
+
+<div class="card">
+<h3>📝 Post a Job</h3>
+<input id="jobTitle" placeholder="Job Title e.g. Logo Design">
+<select id="jobCat"><option value="design">🎨 Design</option><option value="video">🎬 Video</option><option value="writing">✍️ Writing</option><option value="data">📊 Data</option><option value="website">💻 Website</option></select>
+<input id="jobBudget" type="number" placeholder="Budget KES - Client Pays">
+<input id="jobLoc" placeholder="Location e.g. Nairobi">
+<input id="jobPhone" placeholder="Worker M-PESA Number e.g. 0725...">
+<p class="small" id="preview"></p>
+<button onclick="postJob()">🔒 Post Job + Lock in Escrow</button>
 </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:15px">
-<button onclick="filterJobs('all')" style="padding:8px 14px;border-radius:20px;border:1px solid #111;background:#111;color:#fff">All</button>
-<button onclick="filterJobs('Design')" style="padding:8px 14px;border-radius:20px;border:1px solid #ddd">🎨 Design</button>
-<button onclick="filterJobs('Website')" style="padding:8px 14px;border-radius:20px;border:1px solid #ddd">💻 Website</button>
-<button onclick="filterJobs('Video')" style="padding:8px 14px;border-radius:20px;border:1px solid #ddd">🎬 Video</button>
-<button onclick="filterJobs('Writing')" style="padding:8px 14px;border-radius:20px;border:1px solid #ddd">✍️ Writing</button>
-  </div>
-<h3 style="margin-bottom:15px">🔥 Available Jobs - Take One & Earn</h3>
-<div class="grid" id="jobsList"></div>
-<div class="box" style="text-align:center;margin-top:30px">
-<h3>Want to be a STAR-X Worker?</h3>
-<p style="color:#aaa;margin:10px 0">Join 100+ workers. No CV needed. Just skill.</p>
-<a href="https://wa.me/254700000000?text=Hi STAR-X, I want to be a worker" class="btn">Join as Worker on WhatsApp</a>
+
+<div class="card">
+<h3>🔍 Filter</h3>
+<button class="filterBtn active" onclick="setFilter('all',this)">All</button>
+<button class="filterBtn" onclick="setFilter('design',this)">🎨 Design</button>
+<button class="filterBtn" onclick="setFilter('video',this)">🎬 Video</button>
+<button class="filterBtn" onclick="setFilter('writing',this)">✍️ Writing</button>
+<button class="filterBtn" onclick="setFilter('data',this)">📊 Data</button>
+<button class="filterBtn" onclick="setFilter('website',this)">💻 Website</button>
 </div>
-</div>
-<footer>© 2026 STAR-X Jobs. STAR-X keeps 15% on every job. Safe for Client. Safe for Worker.</footer>
+
+<h3>🔥 Available Jobs</h3>
+<div id="jobList"></div>
+<div class="card"><h3>💼 My Jobs</h3><div id="myJobs"></div></div>
+
 <script>
-let myNumber = "254180916314";
-let jobs = [
-  {title:"Logo Design for Shop", cat:"Design - Logo / Poster", budget:1500, desc:"Design a clean logo for a shop in Endebess. Send PNG + JPG.", name:"Boss"},
-{title:"Website for Salon", cat:"Website / App Development", budget:8000, desc:"Build simple 3-page website for salon. Home, Services, Contact.", name:"Boss"},
-{title:"Edit 1-min TikTok Video", cat:"Video Editing", budget:800, desc:"Edit video, add captions and music. Vertical 9:16.", name:"Boss"},
-{title:"Write CV for Student", cat:"Writing / CV", budget:500, desc:"Write professional 1-page CV from details provided.", name:"Boss"},
-{title:"Data Entry - 100 Rows", cat:"Data Entry", budget:1000, desc:"Type 100 rows from photos into Excel sheet.", name:"Boss"},
-{title:"Manage Instagram Page", cat:"Social Media", budget:3000, desc:"Post 3 times per week for 1 month. Captions + hashtags.", name:"Boss"},
-{title:"Logo for a Barber Shop",cat:"Design - Logo / Poster",budget:15,desc:"Need a clean black & gold logo for my barber shop in Makueni. Name: Fresh Cuts.",by:"Kevin - Makueni"}
-{title:"Edit My TikTok Video",cat:"Video Editing",budget:10,desc:"Edit 1 min TikTok video, add captions and music. I will send clips.",by:"Brian - Machakos"},
-{title:"CV Writing",cat:"Writing / CV",budget:8,desc:"Need a professional CV for a driver job. I have my details ready.",by:"Ann - Kitui"},
+let currentFilter='all';
+let jobs=JSON.parse(localStorage.getItem('hh_jobs')||'null');
+if(!jobs){
+jobs=[
+{title:"Logo for Shop",cat:"design",budget:1500,loc:"Nairobi",phone:"0725000000",status:"open",proof:"",rating:0},
+{title:"Edit TikTok Video",cat:"video",budget:800,loc:"Kisumu",phone:"0725000000",status:"open",proof:"",rating:0},
+{title:"Write CV",cat:"writing",budget:500,loc:"Remote",phone:"0725000000",status:"open",proof:"",rating:0},
+{title:"Enter Data in Excel",cat:"data",budget:1000,loc:"Remote",phone:"0725000000",status:"open",proof:"",rating:0},
+{title:"Fix Website",cat:"website",budget:3000,loc:"Nairobi",phone:"0725000000",status:"open",proof:"",rating:0}
 ];
-  let currentFilter = 'all';
+}
+function save(){localStorage.setItem('hh_jobs',JSON.stringify(jobs));updateStats();}
+function updateStats(){
+let held=0,earned=0,paid=0;
+jobs.forEach(j=>{
+if(j.status==='open'||j.status==='taken'||j.status==='done') held+=parseInt(j.budget);
+if(j.status==='paid'){paid+=Math.round(j.budget*0.85);earned+=j.budget-Math.round(j.budget*0.85);}
+});
+document.getElementById('held').innerText=held+' KES';
+document.getElementById('earned').innerText=earned+' KES';
+document.getElementById('paid').innerText=paid+' KES';
+document.getElementById('wallet').innerText=earned+' KES';
+}
+document.getElementById('jobBudget').addEventListener('input',function(){
+let a=Number(this.value||0);let w=Math.round(a*0.85);let s=a-w;
+document.getElementById('preview').innerHTML=a?('Worker gets: <b>'+w+' KES</b> (85%) | You keep: <b>'+s+' KES</b> (15%)'):'';
+});
+function setFilter(f,btn){currentFilter=f;document.querySelectorAll('.filterBtn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');showJobs();}
 function showJobs(){
-  let list = document.getElementById('jobsList');
-  list.innerHTML = "";
-    jobs.filter(j => currentFilter==='all' || j.cat.includes(currentFilter)).forEach(function(j,i){
-    let workerPay = (j.budget * 0.85).toFixed(2);
-    let kes = Math.round(j.budget * 130);
-    let workerKes = Math.round(workerPay * 130);
-    list.innerHTML += '<div class="card"><span class="tag">'+j.cat+'</span> <span class="tag">KES '+kes+'</span><h3 style="margin-top:10px">'+j.title+'</h3><p>'+j.desc+'</p><p>Posted by: '+j.by+'</p><div class="price">$'+j.budget+' total - You earn $'+workerPay+' (KES '+workerKes+')</div><p style="font-size:12px;color:#888">STAR-X fee: 15% - Client pays first, you get paid after approval</p><button class="take" onclick="takeJob('+i+', this)">Take This Job -></button></div>';
-  });
+let list=document.getElementById('jobList');list.innerHTML='';
+jobs.forEach(function(j,i){
+if(currentFilter!=='all'&&j.cat!==currentFilter)return;
+if(j.status!=='open')return;
+list.innerHTML+='<div class="card"><b>'+j.title+'</b><br>💰 '+j.budget+' KES | 📍 '+j.loc+' | '+j.cat+'<br><span class="small">Worker gets '+Math.round(j.budget*0.85)+' | You keep '+(j.budget-Math.round(j.budget*0.85))+'</span><br><button onclick="applyJob('+i+')">Apply Now</button></div>';
+});
+if(list.innerHTML==='')list.innerHTML='<div class="card">No jobs in this filter. Try All.</div>';
 }
-function takeJob(i, btn){
-  let job = jobs[i];
-  let msg = "Hi STAR-X! I want to take this job: " + job.title + " - Price $" + job.budget + " - My Name is: ";
-  window.open("https://wa.me/" + myNumber + "?text=" + encodeURIComponent(msg), "_blank");
-  btn.innerText = "Request Sent! Check WhatsApp";
-  btn.classList.add('taken');
-}
+function applyJob(i){jobs[i].status='taken';save();showJobs();showMyJobs();alert('Applied for: '+jobs[i].title);}
 function postJob(){
-  let t = document.getElementById('title').value;
-  let c = document.getElementById('category').value;
-  let b = document.getElementById('budget').value;
-  let d = document.getElementById('desc').value;
-  let n = document.getElementById('name').value;
-  if(!t || !b || !n){ document.getElementById('postMsg').innerText = "Fill title, budget and your name/WhatsApp gang"; return; }
-  jobs.unshift({title:t, cat:c, budget:Number(b), desc:d || "No extra details.", by:n});
-  showJobs();
-  document.getElementById('postMsg').innerText = "Job posted! Workers can now see it.";
-  document.getElementById('title').value=""; document.getElementById('budget').value=""; document.getElementById('desc').value=""; document.getElementById('name').value="";
+let t=document.getElementById('jobTitle').value;let c=document.getElementById('jobCat').value;let b=Number(document.getElementById('jobBudget').value);let l=document.getElementById('jobLoc').value;let p=document.getElementById('jobPhone').value;
+if(!t||!b){alert('Add Title + Budget');return;}
+jobs.unshift({title:t,cat:c,budget:b,loc:l||'Nairobi',phone:p||'0725...',status:'open',proof:'',rating:0});
+document.getElementById('jobTitle').value='';document.getElementById('jobBudget').value='';document.getElementById('jobPhone').value='';document.getElementById('preview').innerHTML='';
+save();showJobs();
 }
-showJobs();
-</script>
-  </script>
-  <!-- REAL SEARCH + FILTER - CLEAN -->
-<div style="background:#f0f7ff;padding:15px;border-radius:12px;margin:10px 0;text-align:center">
-<b>🌍 Search Real Jobs Online</b><br>
-<input id="realSearch" placeholder="e.g. logo design..." style="padding:10px;width:70%;border-radius:20px;border:1px solid #ddd">
-<button onclick="searchRealJobs()" style="padding:10px 16px;border-radius:20px;background:#111;color:#fff;border:none">Search 🔍</button>
-</div>
-<script>
-let currentFilter = 'all';
-function searchRealJobs(){
-  let q = document.getElementById('realSearch').value || 'online jobs';
-  window.open('https://www.google.com/search?q='+encodeURIComponent(q+' site:upwork.com OR site:fiverr.com'), '_blank');
+function showMyJobs(){
+let m=document.getElementById('myJobs');m.innerHTML='';
+jobs.forEach(function(j,i){
+if(j.status==='open')return;
+let proofHtml=j.proof?'<br>📸 Proof:<br><img src="'+j.proof+'">':'<br><input type="file" accept="image/*" onchange="uploadProof(event,'+i+')">';
+let workerPay=Math.round(j.budget*0.85);let myCut=j.budget-workerPay;
+let releaseBtn=j.status==='done'?'<br><button onclick="releasePay('+i+')">💰 RELEASE '+workerPay+' KES to '+j.phone+'</button> <select id="rate'+i+'"><option value="5">⭐5</option><option value="4">⭐4</option><option value="3">⭐3</option><option value="2">⭐2</option><option value="1">⭐1</option></select><br><span class="small">You keep '+myCut+' KES</span>':'';
+let doneBtn=j.status==='taken'?'<br><button onclick="markDone('+i+')">✅ Mark Done</button>':'';
+let refundBtn=(j.status==='taken'||j.status==='done')?'<br><button onclick="refundJob('+i+')" style="background:#ff4444">↩️ Refund to Client</button>':'';
+m.innerHTML+='<div class="card"><b>'+j.title+'</b> - '+j.status.toUpperCase()+'<br>💰 Total '+j.budget+' KES | Worker '+workerPay+' | You '+myCut+'<br>📱 M-PESA: '+j.phone+proofHtml+doneBtn+releaseBtn+refundBtn+'</div>';
+});
 }
+function uploadProof(e,i){let f=e.target.files[0];let r=new FileReader();r.onload=function(){jobs[i].proof=r.result;save();showMyJobs();};r.readAsDataURL(f);}
+function markDone(i){if(!jobs[i].proof){alert('Upload proof photo first!');return;}jobs[i].status='done';save();showJobs();showMyJobs();}
+function releasePay(i){
+let j=jobs[i];let workerPay=Math.round(j.budget*0.85);let myCut=j.budget-workerPay;let r=document.getElementById('rate'+i).value;
+if(!confirm('Release '+workerPay+' KES to '+j.phone+'?\nYou keep '+myCut+' KES\n\nAfter OK, send via M-PESA App now.'))return;
+j.rating=r;j.status='paid';save();showJobs();showMyJobs();
+alert('NOW SEND:\n1. M-PESA -> Send Money\n2. To: '+j.phone+'\n3. Amount: '+workerPay+' KES\n4. You keep '+myCut+' KES');
+}
+function refundJob(i){if(!confirm('Refund full '+jobs[i].budget+' KES to Client?'))return;jobs[i].status='refunded';save();showJobs();showMyJobs();}
+showJobs();showMyJobs();updateStats();
 </script>
 </body>
 </html>
