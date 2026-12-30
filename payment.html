@@ -1,100 +1,103 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pay | STAR-X</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#05060a;color:white}nav{display:flex;justify-content:space-between;padding:20px 5%}nav h2 span{color:#00aaff}nav a{color:white;text-decoration:none;margin-left:15px}.wrap{max-width:580px;margin:20px auto;padding:0 5% 50px}.card{background:#11131c;padding:22px;border-radius:20px;border:1px solid #222;margin-top:15px}select,input,textarea{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px solid #333;background:#05060a;color:white}.btn{display:block;text-align:center;padding:14px;border-radius:30px;background:#00ff88;color:#000;text-decoration:none;font-weight:bold;margin-top:12px;border:none;width:100%;cursor:pointer;font-size:16px}.btn3{background:#ffcc00;color:#000}.num{font-size:24px;font-weight:bold;color:#00ff88}.tab{display:flex;gap:10px}.tab button{flex:1;padding:13px;border-radius:30px;border:1px solid #333;background:#11131c;color:white;cursor:pointer;font-weight:bold}.tab button.active{background:#00aaff;border-color:#00aaff}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAR-X - Payment</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;background:#0a0a12;color:#fff;margin:0;padding:12px}
+a{color:#00aaff;text-decoration:none;font-weight:bold}
+h1{font-size:26px}h1 span{color:#00aaff}
+.card{background:linear-gradient(145deg,#1a1a28,#12121c);padding:16px;border-radius:16px;margin-bottom:12px;border:1px solid #2a2a3a}
+button{padding:13px 18px;border:0;border-radius:25px;background:#00aaff;color:white;font-weight:bold;cursor:pointer;margin:4px;width:100%;font-size:15px}
+button.green{background:#00c853}button.gray{background:#222232;color:#ccc}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #333;border-radius:12px;background:#0a0a12;color:white;outline:none;font-family:Arial}
+.small{color:#aaa;font-size:13px;line-height:1.7}
+.badge{display:inline-block;background:#00aaff22;color:#00aaff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+table{width:100%;border-collapse:collapse}td{padding:10px;border-bottom:1px solid #2a2a3a;font-size:14px}
+.topnav{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.topnav a{background:#1a1a28;padding:8px 14px;border-radius:20px;font-size:13px}
+details{background:#0a0a12;padding:12px;border-radius:12px;margin:6px 0;border:1px solid #2a2a3a}summary{cursor:pointer;font-weight:bold}
+</style>
 </head>
 <body>
-<nav><h2>STAR<span>-X</span></h2><div><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a></div></nav>
-<div class="wrap">
-<h1>💰 Pay STAR-X - Safe Escrow</h1>
-<p style="color:#aaa;margin:8px 0">Your money is SAFE. STAR-X holds it until your job is done. No scam.</p>
+<div class="topnav"><a href="index.html">🏠 Home</a><a href="jobs.html">💼 Jobs</a><a href="#how">🛡️ How Payment Works</a><a href="#policies">📄 Refund & Dispute</a></div>
 
-<div class="tab">
-<button id="tabClient" class="active" onclick="showTab('client')">👤 I Want Job Done (Client)</button>
-<button id="tabWorker" onclick="showTab('worker')">💼 I Want To Work (Worker)</button>
+<h1>STAR-<span>X</span> Payment</h1>
+<p class="small"><b>Build. Connect. Earn.</b><br>Secure checkout for STAR-X services - Websites, AI Chat, and Jobs.</p>
+<p class="small">⚠️ <b>Prototype Notice:</b> STAR-X is currently in testing. STAR-X is not a bank or licensed payment processor. Please confirm your order with CEO on WhatsApp <b>before</b> sending any payment. Do not send money to any number you have not verified.</p>
+
+<div class="card">
+<b>👑 Need help before you pay?</b><br>
+<span class="small">CEO - Direct Contact:</span><br>
+<a href="https://wa.me/254725057393?text=Hi%20CEO,%20I%20want%20to%20confirm%20a%20payment%20on%20STAR-X"><button class="green">💬 WhatsApp CEO - 0725057393</button></a>
+<a href="tel:0725057393"><button class="gray">📞 Call CEO - 0725057393</button></a>
 </div>
 
-<!-- CLIENT ESCROW -->
-<div id="clientBox">
+<div class="card" id="how">
+<h3>🛡️ How Payment Works - Please Read</h3>
+<p class="small">
+<b>1. Choose service & amount</b> - Type the amount below. Breakdown updates live.<br>
+<b>2. Confirm with CEO</b> - WhatsApp CEO with your job/service details.<br>
+<b>3. Arrange payment</b> - Payment is arranged via M-PESA as instructed by CEO after confirmation.<br>
+<b>4. Work starts / is delivered</b> - Worker uploads proof.<br>
+<b>5. Approve or Dispute</b> - You review proof. If satisfied, you approve. If not, tap Dispute - CEO reviews within 48 hours.<br><br>
+<b>Who decides if work is satisfactory?</b> You, the client, review the proof.<br>
+<b>Refunds:</b> Can be requested within 3 days if work is not delivered or is materially different from agreed description. See Refund Policy below.<br>
+<b>Records:</b> Every payment is recorded in your Jobs page - amount, worker, status, date.
+</p>
+</div>
+
 <div class="card">
-<h3>👤 Client - Pay For Your Job (Escrow)</h3>
-<p style="color:#aaa;font-size:13px;margin:8px 0">Example: You want a Website. You pay STAR-X. We find a worker. When job is done & you approve, we pay worker. If not done, you get refund.</p>
-<label>What job do you want done?</label>
-<select id="cService">
-<option value="Website">🌐 Website - Ksh 2,500</option>
-<option value="Logo">🎨 Logo - Ksh 800</option>
-<option value="Chatbot">🤖 Chatbot - Ksh 3,000</option>
-<option value="Poster / Design">🖼️ Poster / Design - Ksh 500</option>
-<option value="Custom Job">✨ Custom Job</option>
+<h3>💳 Make a Payment</h3>
+<label class="small">What are you paying for?</label>
+<select id="service" onchange="updateCalc()">
+<option value="job">💼 STAR-X Job - Freelance Work</option>
+<option value="website">🌐 STAR-X Sites - Website</option>
+<option value="chat">💬 STAR-X Chat - AI Customer Support</option>
+<option value="other">📦 Other STAR-X Service</option>
 </select>
-<label>Describe your job</label>
-<textarea id="cDesc" rows="2" placeholder="e.g. I need a website for my boutique in Eldoret, with WhatsApp button..."></textarea>
-<label>Your Name</label>
-<input type="text" id="cName" placeholder="Your full name">
-<label>Your WhatsApp Number</label>
-<input type="tel" id="cPhone" placeholder="e.g. 0725...">
-<label>Amount to Pay / Deposit (Ksh)</label>
-<input type="number" id="cAmount" value="2500">
+<input id="clientName" placeholder="Your Full Name">
+<input id="clientPhone" placeholder="Your Phone / WhatsApp e.g. 0725...">
+<input id="jobRef" placeholder="Job / Order Reference e.g. Logo for Boutique">
+<textarea id="jobDesc" placeholder="Describe what you are paying for..."></textarea>
+
+<label class="small">Amount (KES) - Type any amount, breakdown updates live:</label>
+<input id="amount" type="number" placeholder="e.g. 2500" oninput="updateCalc()">
+
+<div style="background:#0a0a12;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #2a2a3a">
+<h3 style="margin:0">🧾 Payment Summary</h3>
+<table>
+<tr><td>You Pay (Total)</td><td><b id="showTotal">KSh 0</b></td></tr>
+<tr><td>Worker / Service Provider Receives (85%)</td><td><b id="showWorker" style="color:#00c853">KSh 0</b></td></tr>
+<tr><td>STAR-X Fee (15%)</td><td><b id="showFee" style="color:#ffcc00">KSh 0</b></td></tr>
+<tr><td>M-PESA Charges</td><td><span class="small">Paid by sender as per Safaricom rates. No extra STAR-X charges.</span></td></tr>
+</table>
+<p class="small">Example: If you pay KSh 2,500 - Worker gets KSh 2,125, STAR-X fee is KSh 375. Commission is calculated automatically, not deducted later.</p>
 </div>
 
-<div class="card" style="border-color:#4CAF50">
-<h3>🟢 Pay to STAR-X Escrow via M-PESA</h3>
-<p style="color:#aaa;font-size:14px;line-height:1.8;margin:10px 0">
-1. Open <b style="color:white">M-PESA App / *334#</b><br>
-2. Send Money to: <span class="num">0725057393</span> <button onclick="copyNum()" style="background:#222;color:white;border:none;padding:5px 12px;border-radius:20px;cursor:pointer">Copy</button><br>
-3. Amount: <b style="color:#00ff88">Ksh <span id="cShowAmt">2500</span></b><br>
-4. You get REAL SMS from Safaricom ✅<br>
-5. Money STAYS with STAR-X until job is done 🔒
-</p>
-<button class="btn" style="background:#4CAF50;color:white" onclick="clientPaid()">I Have Paid - Send Job to STAR-X →</button>
+<label class="small"><input type="checkbox" id="agree" style="width:auto"> I have read How Payment Works, Refund & Dispute Policy, and I confirm this order with CEO before paying.</label>
+
+<button class="green" onclick="confirmPayment()">✅ I Have Confirmed With CEO - Show Payment Instructions</button>
+<button class="gray" onclick="window.location.href='jobs.html'">⬅ Back to Jobs</button>
+
+<div id="paySteps" style="display:none;background:#0a0a12;padding:14px;border-radius:12px;margin-top:12px;border:1px solid #00c853">
+<h3>📱 Next Steps - M-PESA</h3>
+<p class="small" id="payText"></p>
+<a href="https://wa.me/254725057393"><button class="green">💬 Send Confirmation to CEO on WhatsApp</button></a>
 </div>
 </div>
 
-<!-- WORKER -->
-<div id="workerBox" style="display:none">
-<div class="card">
-<h3>💼 Worker - Join STAR-X FREE</h3>
-<p style="color:#aaa;font-size:14px;line-height:1.8">
-Joining STAR-X is 100% FREE gang. No payment to become a member.<br><br>
-✅ Create Membership FREE<br>
-✅ Get STAR-X ID FREE<br>
-✅ You only pay when you EARN - STAR-X takes 15% from each job you complete.<br><br>
-Example: You do a Website Ksh 2,500 -> You get Ksh 2,125, STAR-X gets Ksh 375
-</p>
-<a href="signup.html" style="display:block;text-align:center;padding:14px;border-radius:30px;background:#00ff88;color:#000;text-decoration:none;font-weight:bold;margin-top:12px">Join FREE Now →</a>
-</div>
-</div>
-<div class="card" id="proofBox" style="display:none;border-color:#ffcc00">
-<h3>✅ Send Proof</h3>
-<p style="color:#aaa;font-size:14px">Attach your M-PESA SMS screenshot in WhatsApp.</p>
-<a id="waBtn" href="#" class="btn btn3">Send Proof on WhatsApp →</a>
+<div class="card" id="policies">
+<h3>📄 Refund & Dispute Policy</h3>
+<details><summary>How do I request a refund?</summary><p class="small">WhatsApp CEO (0725057393) within 3 days with your job reference + reason. CEO reviews proof and messages both sides within 48 hours.</p></details>
+<details><summary>What happens in a dispute?</summary><p class="small">CEO reviews proof, job description, and messages. Outcome: Approve payment, Request revision, or Approve refund. Decision is shared with both sides on WhatsApp.</p></details>
+<details><summary>How long do refunds take?</summary><p class="small">Once approved, refunds are arranged via the original M-PESA method. Timing depends on M-PESA processing. CEO will confirm on WhatsApp.</p></details>
+<details><summary>What if STAR-X stops operating?</summary><p class="small">STAR-X is a prototype. For that reason, we advise confirming every payment with CEO before sending, keeping your M-PESA confirmation message, and not paying for large jobs in one payment - split into milestones if possible.</p></details>
+<details><summary>Terms & Privacy</summary><p class="small">By paying you agree to provide accurate details and to resolve disputes in good faith. We collect only name, phone, job details for processing your order. We do not sell your data. Contact CEO to request removal.</p></details>
 </div>
 
 <div class="card">
-<h3>🔒 How Escrow Protects You</h3>
-<p style="color:#aaa;font-size:14px;line-height:1.8">1. Client pays STAR-X (money held)<br>2. Worker does job<br>3. Client approves ✅<br>4. STAR-X releases 85% to Worker, keeps 15%<br>5. If job fails, Client gets refund</p>
-</div>
-</div>
-<script>
-function showTab(t){
-  document.getElementById('clientBox').style.display = t==='client' ? 'block' : 'none';
-  document.getElementById('workerBox').style.display = t==='worker' ? 'block' : 'none';
-  document.getElementById('tabClient').classList.toggle('active', t==='client');
-  document.getElementById('tabWorker').classList.toggle('active', t==='worker');
-  document.getElementById('proofBox').style.display='none';
-}
-document.getElementById('cAmount').addEventListener('input', function(){ document.getElementById('cShowAmt').innerText=this.value; })
-function copyNum(){ navigator.clipboard.writeText('0725057393'); alert('0725057393 copied!'); }
-function clientPaid(){
-  let amt=document.getElementById('cAmount').value; let srv=document.getElementById('cService').value; let desc=document.getElementById('cDesc').value; let name=document.getElementById('cName').value; let phone=document.getElementById('cPhone').value;
-  if(!amt||!name||!phone){ alert("Fill Name, Phone and Amount gang"); return; }
-  document.getElementById('proofBox').style.display='block';
-  let msg="Hi STAR-X, I am a CLIENT, I want a job done! 🔒 ESCROW\n\nName: "+name+"\nPhone: "+phone+"\nJob: "+srv+"\nDetails: "+desc+"\nAmount Paid: Ksh "+amt+"\nTo: 0725057393 (STAR-X Escrow)\n\nI have attached my M-PESA SMS. Please hold my money until job is done.";
-  document.getElementById('waBtn').href="https://wa.me/254725057393?text="+encodeURIComponent(msg);
-  document.getElementById('proofBox').scrollIntoView({behavior:'smooth'});
-}
-</script>
-</body>
-</html>
+<h3>❓ Payment FAQ</h3>
+<details><summary>Is there an extra charge?</summary><p class="small">No extra STAR-X charge beyond the 15% fee shown above. M-PESA charges are Safaricom's, not STAR-X's.</p></details>
+<details><summary>Can I pay in parts?</summary><p class="small">Yes. For large jobs, ask CEO to split into milestones - e.g. 50% to start, 50% on delivery. This is safer for both sides.</p></details>
+<details><summary>I sent money but no
