@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAR-X - Create Account</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial;background:#0a0a12;color:#fff;margin:0;padding:12px}
+a{color:#00aaff;text-decoration:none;font-weight:bold}h1{font-size:26px}h1 span{color:#00aaff}
+.card{background:linear-gradient(145deg,#1a1a28,#12121c);padding:18px;border-radius:16px;margin-bottom:12px;border:1px solid #2a2a3a}
+button{padding:13px 18px;border:0;border-radius:25px;background:#00aaff;color:white;font-weight:bold;cursor:pointer;margin:4px;width:100%;font-size:15px}
+button.green{background:#00c853}button.gray{background:#222232;color:#ccc}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #333;border-radius:12px;background:#0a0a12;color:white;outline:none;font-family:Arial}
+.small{color:#aaa;font-size:13px;line-height:1.7}
+.topnav{display:flex;gap:10px;flex-wrap:wrap}.topnav a{background:#1a1a28;padding:8px 14px;border-radius:20px;font-size:13px}
+img{max-width:100px;border-radius:50%;margin:8px 0}
+.success{background:#00c85322;border:1px solid #00c853;padding:14px;border-radius:12px;display:none}
+</style>
+</head>
+<body>
+<div class="topnav"><a href="index.html">🏠 Home</a><a href="jobs.html">💼 Jobs</a><a href="payment.html">💳 Payment</a></div>
+<h1>STAR-<span>X</span> - Create Account</h1>
+<p class="small">Prototype - Your account is saved in THIS app on THIS device. No WhatsApp message is sent. No DM to CEO.</p>
+
+<div class="card" id="formCard">
+<h3>👤 Create Your STAR-X Account</h3>
+<label class="small">Profile Picture (optional)</label>
+<input type="file" accept="image/*" onchange="previewPic(event)">
+<img id="picPreview" style="display:none">
+<input id="fullName" placeholder="Full Name * e.g. Mary Wanjiru">
+<input id="username" placeholder="Username * e.g. mary_w">
+<input id="email" placeholder="Email * e.g. mary@gmail.com">
+<input id="phone" placeholder="WhatsApp Number * e.g. 0725057393">
+<select id="county"><option value="">Select County *</option><option>Nairobi</option><option>Mombasa</option><option>Kisumu</option><option>Nakuru</option><option>Eldoret</option><option>Kiambu</option><option>Machakos</option><option>Other</option></select>
+<label class="small">Account Type *</label>
+<select id="accType"><option value="Both">Both - I want to Hire AND Work</option><option value="Client">Client - I want to Hire People</option><option value="Worker">Worker - I want to Find Work</option></select>
+<textarea id="skills" placeholder="Your Skills / What you do e.g. Logo Design, Video Editing, Writing"></textarea>
+<textarea id="portfolio" placeholder="Portfolio Link / Describe past work (optional)"></textarea>
+<input id="password" type="password" placeholder="Password * - Minimum 8 characters">
+<input id="password2" type="password" placeholder="Confirm Password *">
+<label class="small"><input type="checkbox" id="privacy" style="width:auto"> I agree to STAR-X Privacy Policy - My name, skills & phone will be shown to job posters/viewers so they can contact me. I can ask CEO to delete my account. *</label>
+<label class="small"><input type="checkbox" id="terms" style="width:auto"> I agree to Terms & Conditions *</label>
+<button class="green" onclick="createAccount()">✅ Create Account - Save in App</button>
+<p class="small">Already have account? <a href="#" onclick="showLogin()">Login here</a></p>
+</div>
+
+<div class="card" id="loginCard" style="display:none">
+<h3>🔐 Login</h3>
+<input id="loginUser" placeholder="Username or Email">
+<input id="loginPass" type="password" placeholder="Password">
+<button class="green" onclick="login()">Login</button>
+<button class="gray" onclick="showRegister()">Back to Create Account</button>
+<p class="small"><a href="#" onclick="forgotPass()">Forgot Password? Reset here</a></p>
+</div>
+
+<div class="card success" id="successCard">
+<h3>✅ Account Created!</h3>
+<p class="small" id="successText"></p>
+<button class="green" onclick="goJobs()">💼 Go to Jobs →</button>
+<button class="gray" onclick="goHome()">🏠 Go to Home</button>
+</div>
+
+<div class="card">
+<h3>ℹ️ How Accounts Work (Prototype)</h3>
+<p class="small">• Account is saved in the app on THIS device only.<br>• No message is sent to CEO WhatsApp / DM.<br>• To login on another phone, you will need to create account again until shared database is built.<br>• Your password is saved locally for demo only. For real launch, passwords must be securely hashed on a server - not in browser.<br>• To delete your account: Clear site data in browser, or WhatsApp CEO to request removal.</p>
+</div>
+
+<script>
+let picData='';
+function previewPic(e){let f=e.target.files[0];let r=new FileReader();r.onload=function(){picData=r.result;let img=document.getElementById('picPreview');img.src=picData;img.style.display='block';};r.readAsDataURL(f);}
+function getUsers(){return JSON.parse(localStorage.getItem('starx_users')||'[]');}
+function createAccount(){
+let name=document.getElementById('fullName').value.trim();
+let user=document.getElementById('username').value.trim();
+let email=document.getElementById('email').value.trim();
+let phone=document.getElementById('phone').value.trim();
+let county=document.getElementById('county').value;
+let type=document.getElementById('accType').value;
+let skills=document.getElementById('skills').value.trim();
+let portfolio=document.getElementById('portfolio').value.trim();
+let pass=document.getElementById('password').value;
+let pass2=document.getElementById('password2').value;
+let priv=document.getElementById('privacy').checked;
+let terms=document.getElementById('terms').checked;
+if(!name||!user||!email||!phone||!county){alert('Please fill: Full Name, Username, Email, Phone, County');return;}
+if(!email.includes('@')){alert('Please enter a valid email');return;}
+if(pass.length<8){alert('Password must be at least 8 characters');return;}
+if(pass!==pass2){alert('Passwords do not match');return;}
+if(!priv||!terms){alert('Please tick Privacy + Terms to continue');return;}
+let users=getUsers();
+if(users.find(u=>u.username.toLowerCase()===user.toLowerCase())){alert('Username already taken on this device. Try another.');return;}
+if(users.find(u=>u.email.toLowerCase()===email.toLowerCase())){alert('Email already registered on this device. Try Login.');return;}
+let newUser={name,username:user,email,phone,county,type,skills,portfolio,pic:picData,password:pass,verified:false,rating:5.0,created:new Date().toLocaleDateString()};
+users.push(newUser);
+localStorage.setItem('starx_users',JSON.stringify(users));
+localStorage.setItem('starx_current_user',JSON.stringify(newUser));
+document.getElementById('formCard').style.display='none';
+document.getElementById('successCard').style.display='block';
+document.getElementById('successText').innerHTML='Welcome, <b>'+name+'</b>! (@'+user+')<br>Account Type: '+type+'<br>County: '+county+'<br><br>Your account is SAVED IN THE APP. No WhatsApp message was sent.<br>You can now browse Jobs and Post Jobs.';
+}
+function showLogin(){document.getElementById('formCard').style.display='none';document.getElementById('loginCard').style.display='block';}
+function showRegister(){document.getElementById('loginCard').style.display='none';document.getElementById('formCard').style.display='block';}
+function login(){
+let u=document.getElementById('loginUser').value.trim().toLowerCase();
+let p=document.getElementById('loginPass').value;
+let users=getUsers();
+let found=users.find(x=>(x.username.toLowerCase()===u||x.email.toLowerCase()===u)&&x.password===p);
+if(!found){alert('Wrong username/email or password on this device.');return;}
+localStorage.setItem('starx_current_user',JSON.stringify(found));
+alert('Welcome back, '+found.name+'!');window.location.href='jobs.html';
+}
+function forgotPass(){
+let u=prompt('Enter your Username or Email to reset (on this device):');
+if(!u)return;
+let users=getUsers();
+let found=users.find(x=>x.username.toLowerCase()===u.toLowerCase()||x.email.toLowerCase()===u.toLowerCase());
+if(!found){alert('No account found on this device with that.');return;}
+let np=prompt('Enter NEW password (8+ chars):');
+if(!np||np.length<8){alert('Password must be 8+ chars');return;}
+found.password=np;
+localStorage.setItem('starx_users',JSON.stringify(users));
+alert('Password reset! Now login with new password.');
+}
+function goJobs(){window.location.href='jobs.html';}
+function goHome(){window.location.href='index.html';}
+</script>
+</body>
+</html>
