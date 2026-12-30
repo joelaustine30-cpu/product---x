@@ -96,6 +96,7 @@ localStorage.setItem('starx_current_user',JSON.stringify(newUser));
 document.getElementById('formCard').style.display='none';
 document.getElementById('successCard').style.display='block';
 document.getElementById('successText').innerHTML='Welcome, <b>'+name+'</b>! (@'+user+')<br>Account Type: '+type+'<br>County: '+county+'<br><br>Your account is SAVED IN THE APP. No WhatsApp message was sent.<br>You can now browse Jobs and Post Jobs.';
+  setTimeout(function(){ window.location.href='profile.html'; }, 2000);
 }
 function showLogin(){document.getElementById('formCard').style.display='none';document.getElementById('loginCard').style.display='block';}
 function showRegister(){document.getElementById('loginCard').style.display='none';document.getElementById('formCard').style.display='block';}
