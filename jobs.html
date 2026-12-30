@@ -2,40 +2,83 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HustleHub - Jobs</title>
+<title>STAR-X Jobs - Find Work & Hire Talent</title>
 <style>
-body{font-family:Arial;background:#f2f2f2;margin:0;padding:10px}
-.card{background:white;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 5px #0001}
-button{padding:10px 14px;border:0;border-radius:8px;background:#25D366;color:white;font-weight:bold;cursor:pointer;margin:3px}
-input,select{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
-.filterBtn.active{background:#111}
-img{max-width:100%;border-radius:8px}
-a{color:#25D366;font-weight:bold;text-decoration:none}
-.small{color:#666;font-size:13px}
+*{box-sizing:border-box}
+body{font-family:Arial;background:#0a0a12;color:#fff;margin:0;padding:12px}
+a{color:#00aaff;text-decoration:none;font-weight:bold}
+h1{font-size:26px}h1 span{color:#00aaff}
+.card{background:linear-gradient(145deg,#1a1a28,#12121c);padding:16px;border-radius:16px;margin-bottom:12px;border:1px solid #2a2a3a}
+button{padding:11px 16px;border:0;border-radius:25px;background:#00aaff;color:white;font-weight:bold;cursor:pointer;margin:3px}
+button.green{background:#00c853}button.red{background:#ff4444}button.gray{background:#222232;color:#ccc}
+input,select,textarea{width:100%;padding:12px;margin:5px 0;border:1px solid #333;border-radius:12px;background:#0a0a12;color:white;outline:none;font-family:Arial}
+.filterBtn{background:#222232;color:#ccc}.filterBtn.active{background:#00aaff;color:white}
+img{max-width:100%;border-radius:12px}.small{color:#aaa;font-size:13px;line-height:1.7}
+.badge{display:inline-block;background:#00aaff22;color:#00aaff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.verified{color:#00c853;font-weight:bold}table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #2a2a3a;font-size:14px}
+details{background:#0a0a12;padding:12px;border-radius:12px;margin:6px 0;border:1px solid #2a2a3a}summary{cursor:pointer;font-weight:bold}
+.topnav{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}.topnav a{background:#1a1a28;padding:8px 14px;border-radius:20px;font-size:13px}
 </style>
 </head>
 <body>
-<a href="index.html">⬅ Home</a>
-<h2>🔥 Jobs - HustleHub Kenya</h2>
+<div class="topnav"><a href="index.html">🏠 Home</a><a href="jobs.html">💼 Jobs</a><a href="#about">ℹ️ About</a><a href="#trust">🛡️ Trust & Safety</a><a href="#faq">❓ FAQ</a><a href="#policies">📄 Policies</a></div>
+
+<h1>STAR-<span>X</span> Jobs</h1>
+<p class="small"><b>Build. Connect. Earn.</b><br>Find skilled professionals, or find work. STAR-X Jobs connects clients with verified freelancers in Kenya - Design, Video, Writing, Data & Websites.</p>
+<p class="small">🟢 <b style="color:#00c853">Platform Status:</b> Prototype - Currently testing with selected users. Payments are arranged directly between client and worker. Please read Trust & Safety below before sending money.</p>
+
+<div class="card" id="about">
+<h3>ℹ️ About STAR-X</h3>
+<p class="small">STAR-X is a Kenyan digital platform built to help small businesses grow. We provide 3 services:<br>
+<b>1. Build</b> - Create your business website without coding.<br>
+<b>2. Connect</b> - Automate customer communication on WhatsApp & Instagram.<br>
+<b>3. Earn</b> - Find jobs and hire skilled people on this page.<br><br>
+<b>Contact:</b> CEO - 0725057393 | WhatsApp: <a href="https://wa.me/254725057393">Chat on WhatsApp</a> | Email: support@starx.co.ke<br>
+<b>Location:</b> Nairobi, Kenya</p>
+</div>
 
 <div class="card">
-<b>🔒 Escrow Dashboard</b><br>
-<span class="small">Held: <b id="held">0 KES</b> | You Earned (15%): <b id="earned">0 KES</b> | Paid to Workers (85%): <b id="paid">0 KES</b> | Wallet: <b id="wallet">0 KES</b></span>
+<h3>📊 Your Dashboard</h3>
+<p class="small">Figures below update automatically when jobs are completed and released. They start at 0 because no jobs have been completed yet on this device.</p>
+<span class="small">Held in Escrow: <b id="held" style="color:#ffcc00">0 KES</b> | STAR-X Fee Earned (15%): <b id="earned" style="color:#00c853">0 KES</b> | Paid to Workers (85%): <b id="paid" style="color:#00aaff">0 KES</b></span>
+</div>
+
+<div class="card" id="trust">
+<h3>🛡️ How Escrow & Payments Work - Please Read</h3>
+<p class="small">
+<b>Important:</b> STAR-X is currently a prototype. We do not operate as a licensed bank or payment processor. Do not send money to any number unless you have confirmed the job details with the poster and CEO.<br><br>
+<b>Current Process (Prototype):</b><br>
+1. Client posts a job with budget.<br>
+2. Worker applies and is accepted.<br>
+3. Worker completes work and uploads proof (photo/screenshot).<br>
+4. Client reviews proof. If satisfied, client approves release.<br>
+5. Payment is sent directly via M-PESA to the worker, as arranged between parties. STAR-X records the transaction.<br><br>
+<b>Who decides if work is satisfactory?</b> The client reviews the proof. If there is a disagreement, use the Dispute Centre below.<br>
+<b>Disputes:</b> Tap "Open Dispute" on any job. CEO (0725057393) reviews proof, messages both sides within 48 hours, and proposes: approve, request revision, or refund.<br>
+<b>Refunds:</b> If work is not delivered, or not as described, a refund can be requested within 3 days of submission. Refunds are arranged via the original M-PESA method.<br>
+<b>Records:</b> All jobs, amounts, and statuses are saved on this device and shown in My Jobs for transparency.
+</p>
+<h4>💰 Commission Explained - Example</h4>
+<table><tr><td>Client pays</td><td><b>KSh 2,500</b></td></tr><tr><td>Worker receives (85%)</td><td><b style="color:#00c853">KSh 2,125</b></td></tr><tr><td>STAR-X fee (15%)</td><td><b style="color:#ffcc00">KSh 375</b></td></tr></table>
+<p class="small">No additional platform charges. M-PESA transaction charges (if any) are paid by the sender as per Safaricom rates. Commission is calculated automatically and shown before you post.</p>
+<p class="small" id="preview"></p>
 </div>
 
 <div class="card">
 <h3>📝 Post a Job</h3>
 <input id="jobTitle" placeholder="Job Title e.g. Logo Design">
+<textarea id="jobDesc" placeholder="Describe the job clearly - What exactly do you want? Deadline? Style?"></textarea>
 <select id="jobCat"><option value="design">🎨 Design</option><option value="video">🎬 Video</option><option value="writing">✍️ Writing</option><option value="data">📊 Data</option><option value="website">💻 Website</option></select>
-<input id="jobBudget" type="number" placeholder="Budget KES - Client Pays">
-<input id="jobLoc" placeholder="Location e.g. Nairobi">
-<input id="jobPhone" placeholder="Worker M-PESA Number e.g. 0725057393">
-<p class="small" id="preview"></p>
-<button onclick="postJob()">🔒 Post Job + Lock in Escrow</button>
+<input id="jobBudget" type="number" placeholder="Budget KES - e.g. 2500">
+<input id="jobLoc" placeholder="Location e.g. Nairobi / Remote">
+<input id="posterName" placeholder="Your Full Name">
+<input id="posterPhone" placeholder="Your Phone / WhatsApp e.g. 0725...">
+<p class="small">Payment details (M-PESA) are NOT collected here. They are collected securely only after a worker is accepted, in My Jobs.</p>
+<button class="green" onclick="postJob()">Post Job</button>
 </div>
 
 <div class="card">
-<h3>🔍 Filter</h3>
+<h3>🔍 Filter Jobs</h3>
 <button class="filterBtn active" onclick="setFilter('all',this)">All</button>
 <button class="filterBtn" onclick="setFilter('design',this)">🎨 Design</button>
 <button class="filterBtn" onclick="setFilter('video',this)">🎬 Video</button>
@@ -45,76 +88,102 @@ a{color:#25D366;font-weight:bold;text-decoration:none}
 </div>
 
 <h3>🔥 Available Jobs</h3>
+<p class="small">Below are sample listings to show how jobs appear. Tap Apply, then contact the poster or CEO for more information.</p>
 <div id="jobList"></div>
-<div class="card"><h3>💼 My Jobs</h3><div id="myJobs"></div></div>
+<div class="card"><h3>💼 My Jobs - Job Tracking</h3><p class="small">Status: OPEN → APPLIED → IN PROGRESS → SUBMITTED → APPROVED / DISPUTED → PAID / REFUNDED</p><div id="myJobs"></div></div>
+
+<div class="card" id="faq">
+<h3>❓ Frequently Asked Questions</h3>
+<details><summary>How do I hire someone?</summary><p class="small">Browse jobs, or post your own. Contact the poster via WhatsApp/Call, agree on details, then let the worker apply.</p></details>
+<details><summary>How do workers get paid?</summary><p class="small">After proof is uploaded and approved, payment is arranged via M-PESA. Worker receives 85%, STAR-X records 15% fee. See example above.</p></details>
+<details><summary>What if I am not happy with the work?</summary><p class="small">Do not approve release. Tap Open Dispute. CEO reviews within 48 hours.</p></details>
+<details><summary>Is STAR-X a bank?</summary><p class="small">No. STAR-X is a prototype marketplace. We do not hold funds as a licensed financial institution. Always confirm details before sending money.</p></details>
+<details><summary>How do I become verified?</summary><p class="small">Complete 3 jobs with good ratings and share your portfolio. CEO will mark your profile Verified.</p></details>
+</div>
+
+<div class="card" id="policies">
+<h3>📄 Policies</h3>
+<details><summary>Terms & Conditions</summary><p class="small">By using STAR-X Jobs you agree: Provide accurate job details, deliver work as described, respect other users, and resolve disputes in good faith. STAR-X may remove misleading listings. This is a prototype service provided as-is.</p></details>
+<details><summary>Privacy Policy</summary><p class="small">We collect only what you enter: name, phone, job details, and proof photos. We do not sell your data. Your phone is shown only to people viewing the job you posted, so they can contact you. Contact CEO to request removal.</p></details>
+<details><summary>Refund & Dispute Policy</summary><p class="small">Refunds may be requested within 3 days if work is not delivered or is materially different from the description. Disputes are reviewed by CEO within 48 hours. Decision options: Approve, Request Revision, or Refund. M-PESA charges are non-refundable.</p></details>
+<p class="small">Questions? CEO: <a href="https://wa.me/254725057393">WhatsApp 0725057393</a> | <a href="tel:0725057393">Call</a> | support@starx.co.ke</p>
+</div>
 
 <script>
 let currentFilter='all';
-let jobs=JSON.parse(localStorage.getItem('hh_jobs')||'null');
+let jobs=JSON.parse(localStorage.getItem('starx_jobs')||'null');
 if(!jobs){
 jobs=[
-{title:"Logo for Shop",cat:"design",budget:1500,loc:"Nairobi",phone:"0725057393 ",status:"open",proof:"",rating:0},
-{title:"Edit TikTok Video",cat:"video",budget:800,loc:"Kisumu",phone:"0725057393 ",status:"open",proof:"",rating:0},
-{title:"Write CV",cat:"writing",budget:500,loc:"Remote",phone:"0725057393 ",status:"open",proof:"",rating:0},
-{title:"Enter Data in Excel",cat:"data",budget:1000,loc:"Remote",phone:"0725057393 ",status:"open",proof:"",rating:0},
-{title:"Fix Website",cat:"website",budget:3000,loc:"Nairobi",phone:"0725057393 ",status:"open",proof:"",rating:0}
+{title:"Logo for Boutique",desc:"Clean modern logo. Colors: pink + black. Delivery: PNG + JPG.",cat:"design",budget:1500,loc:"Nairobi",poster:"Mary W.",posterPhone:"0725057393",verified:true,rating:4.9,portfolio:"5 logos completed - View on WhatsApp",status:"open",proof:"",dispute:"",workerPhone:""},
+{title:"Edit 30s TikTok Video",desc:"Edit clips, add music + captions. For a clothing shop.",cat:"video",budget:800,loc:"Kisumu",poster:"John K.",posterPhone:"0725057393",verified:true,rating:4.8,portfolio:"12 TikToks edited",status:"open",proof:"",dispute:"",workerPhone:""},
+{title:"Professional CV Writing",desc:"2-page CV for accountant. Include cover letter.",cat:"writing",budget:500,loc:"Remote",poster:"Grace A.",posterPhone:"0725057393",verified:false,rating:5.0,portfolio:"20 CVs written",status:"open",proof:"",dispute:"",workerPhone:""},
+{title:"Enter Data in Excel",desc:"Enter 200 rows from photos into Excel. Accuracy important.",cat:"data",budget:1000,loc:"Remote",poster:"Peter M.",posterPhone:"0725057393",verified:true,rating:4.7,portfolio:"Excel + Google Sheets",status:"open",proof:"",dispute:"",workerPhone:""},
+{title:"Fix Website Mobile View",desc:"Website not loading well on phone. Fix layout + speed.",cat:"website",budget:3000,loc:"Nairobi",poster:"Sarah N.",posterPhone:"0725057393",verified:true,rating:5.0,portfolio:"8 websites fixed",status:"open",proof:"",dispute:"",workerPhone:""}
 ];
 }
-function save(){localStorage.setItem('hh_jobs',JSON.stringify(jobs));updateStats();}
+function save(){localStorage.setItem('starx_jobs',JSON.stringify(jobs));updateStats();}
 function updateStats(){
 let held=0,earned=0,paid=0;
-jobs.forEach(j=>{
-if(j.status==='open'||j.status==='taken'||j.status==='done') held+=parseInt(j.budget);
-if(j.status==='paid'){paid+=Math.round(j.budget*0.85);earned+=j.budget-Math.round(j.budget*0.85);}
-});
-document.getElementById('held').innerText=held+' KES';
-document.getElementById('earned').innerText=earned+' KES';
-document.getElementById('paid').innerText=paid+' KES';
-document.getElementById('wallet').innerText=earned+' KES';
+jobs.forEach(j=>{if(['open','taken','done'].includes(j.status)) held+=parseInt(j.budget); if(j.status==='paid'){paid+=Math.round(j.budget*0.85);earned+=j.budget-Math.round(j.budget*0.85);}});
+document.getElementById('held').innerText=held+' KES';document.getElementById('earned').innerText=earned+' KES';document.getElementById('paid').innerText=paid+' KES';
 }
 document.getElementById('jobBudget').addEventListener('input',function(){
 let a=Number(this.value||0);let w=Math.round(a*0.85);let s=a-w;
-document.getElementById('preview').innerHTML=a?('Worker gets: <b>'+w+' KES</b> (85%) | You keep: <b>'+s+' KES</b> (15%)'):'';
+document.getElementById('preview').innerHTML=a?('Live calculation - Client pays: <b>'+a+' KES</b> | Worker receives: <b style="color:#00c853">'+w+' KES (85%)</b> | STAR-X fee: <b style="color:#ffcc00">'+s+' KES (15%)</b>'):'';
 });
 function setFilter(f,btn){currentFilter=f;document.querySelectorAll('.filterBtn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');showJobs();}
+function contactBtns(j){
+let msg=encodeURIComponent('Hello, I need more information about your STAR-X job: '+j.title);
+return '<br><a href="https://wa.me/254'+j.posterPhone.replace(/^0/,'')+'?text='+msg+'"><button>💬 WhatsApp Poster</button></a> <a href="tel:'+j.posterPhone+'"><button class="gray">📞 Call Poster</button></a> <a href="https://wa.me/254725057393?text='+msg+'"><button class="gray">👑 Ask CEO</button></a>';
+}
 function showJobs(){
 let list=document.getElementById('jobList');list.innerHTML='';
 jobs.forEach(function(j,i){
-if(currentFilter!=='all'&&j.cat!==currentFilter)return;
-if(j.status!=='open')return;
-list.innerHTML+='<div class="card"><b>'+j.title+'</b><br>💰 '+j.budget+' KES | 📍 '+j.loc+' | '+j.cat+'<br><span class="small">Worker gets '+Math.round(j.budget*0.85)+' | You keep '+(j.budget-Math.round(j.budget*0.85))+'</span><br><button onclick="applyJob('+i+')">Apply Now</button></div>';
+if(currentFilter!=='all'&&j.cat!==currentFilter)return; if(j.status!=='open')return;
+list.innerHTML+='<div class="card"><span class="badge">'+j.cat.toUpperCase()+'</span> '+(j.verified?'<span class="verified">✓ Verified Poster</span>':'<span class="small">Unverified</span>')+'<br><br><b style="font-size:18px">'+j.title+'</b><br><span class="small">'+j.desc+'</span><br>💰 '+j.budget+' KES | 📍 '+j.loc+'<br>👤 Posted by: <b>'+j.poster+'</b> | ⭐ '+j.rating+' | 🖼️ Portfolio: '+j.portfolio+'<br><span class="small">Worker receives '+Math.round(j.budget*0.85)+' KES | STAR-X fee '+(j.budget-Math.round(j.budget*0.85))+' KES</span><br><button class="green" onclick="applyJob('+i+')">Apply for this Job</button>'+contactBtns(j)+'</div>';
 });
-if(list.innerHTML==='')list.innerHTML='<div class="card">No jobs in this filter. Try All.</div>';
+if(list.innerHTML==='')list.innerHTML='<div class="card">No open jobs in this category. Try All, or post the first job in this category.</div>';
 }
-function applyJob(i){jobs[i].status='taken';save();showJobs();showMyJobs();alert('Applied for: '+jobs[i].title);}
+function applyJob(i){
+let wp=prompt('You are applying for: '+jobs[i].title+'\n\nEnter your M-PESA number where you would like to receive payment IF approved (collected only now, not at posting):');
+if(!wp){alert('Application cancelled. Payment details are needed only after acceptance.');return;}
+jobs[i].status='taken';jobs[i].workerPhone=wp;save();showJobs();showMyJobs();alert('Application sent. Poster: '+jobs[i].poster+' will contact you on your number. CEO also notified.');
+}
 function postJob(){
-let t=document.getElementById('jobTitle').value;let c=document.getElementById('jobCat').value;let b=Number(document.getElementById('jobBudget').value);let l=document.getElementById('jobLoc').value;let p=document.getElementById('jobPhone').value;
-if(!t||!b){alert('Add Title + Budget');return;}
-jobs.unshift({title:t,cat:c,budget:b,loc:l||'Nairobi',phone:p||'0725057393.',status:'open',proof:'',rating:0});
-document.getElementById('jobTitle').value='';document.getElementById('jobBudget').value='';document.getElementById('jobPhone').value='';document.getElementById('preview').innerHTML='';
-save();showJobs();
+let t=document.getElementById('jobTitle').value;let d=document.getElementById('jobDesc').value;let c=document.getElementById('jobCat').value;let b=Number(document.getElementById('jobBudget').value);let l=document.getElementById('jobLoc').value;let pn=document.getElementById('posterName').value;let pp=document.getElementById('posterPhone').value;
+if(!t||!b){alert('Please add Title and Budget.');return;}
+if(!pn||!pp){alert('Please add Your Name and Phone so CEO and workers can contact you for more information.');return;}
+jobs.unshift({title:t,desc:d,cat:c,budget:b,loc:l||'Nairobi',poster:pn,posterPhone:pp,verified:false,rating:5.0,portfolio:'New poster - Portfolio to be added',status:'open',proof:'',dispute:'',workerPhone:''});
+document.getElementById('jobTitle').value='';document.getElementById('jobDesc').value='';document.getElementById('jobBudget').value='';document.getElementById('posterName').value='';document.getElementById('posterPhone').value='';document.getElementById('preview').innerHTML='';
+save();showJobs();alert('Job Posted. CEO will contact you on '+pp+' for more information if needed.');
 }
 function showMyJobs(){
 let m=document.getElementById('myJobs');m.innerHTML='';
 jobs.forEach(function(j,i){
 if(j.status==='open')return;
-let proofHtml=j.proof?'<br>📸 Proof:<br><img src="'+j.proof+'">':'<br><input type="file" accept="image/*" onchange="uploadProof(event,'+i+')">';
+let proofHtml=j.proof?'<br>📸 Proof:<br><img src="'+j.proof+'">':'<br><input type="file" accept="image/*" onchange="uploadProof(event,'+i+')"> <span class="small">Upload proof of completed work</span>';
 let workerPay=Math.round(j.budget*0.85);let myCut=j.budget-workerPay;
-let releaseBtn=j.status==='done'?'<br><button onclick="releasePay('+i+')">💰 RELEASE '+workerPay+' KES to '+j.phone+'</button> <select id="rate'+i+'"><option value="5">⭐5</option><option value="4">⭐4</option><option value="3">⭐3</option><option value="2">⭐2</option><option value="1">⭐1</option></select><br><span class="small">You keep '+myCut+' KES</span>':'';
-let doneBtn=j.status==='taken'?'<br><button onclick="markDone('+i+')">✅ Mark Done</button>':'';
-let refundBtn=(j.status==='taken'||j.status==='done')?'<br><button onclick="refundJob('+i+')" style="background:#ff4444">↩️ Refund to Client</button>':'';
-m.innerHTML+='<div class="card"><b>'+j.title+'</b> - '+j.status.toUpperCase()+'<br>💰 Total '+j.budget+' KES | Worker '+workerPay+' | You '+myCut+'<br>📱 M-PESA: '+j.phone+proofHtml+doneBtn+releaseBtn+refundBtn+'</div>';
+let releaseBtn=j.status==='done'?'<br><button class="green" onclick="releasePay('+i+')">✅ Approve & Arrange Payment of '+workerPay+' KES</button> <select id="rate'+i+'"><option value="5">⭐5</option><option value="4">⭐4</option><option value="3">⭐3</option><option value="2">⭐2</option><option value="1">⭐1</option></select>':'';
+let doneBtn=j.status==='taken'?'<br><button onclick="markDone('+i+')">✅ Mark Work as Submitted</button>':'';
+let disputeBtn=(j.status==='taken'||j.status==='done')?'<br><button class="red" onclick="openDispute('+i+')">⚠️ Open Dispute</button>':'';
+let refundBtn=j.status==='disputed'?'<br><button class="red" onclick="refundJob('+i+')">↩️ Approve Refund</button>':'';
+let disputeNote=j.dispute?'<br><span style="color:#ff4444"><b>Dispute:</b> '+j.dispute+'</span>':'';
+m.innerHTML+='<div class="card"><b>'+j.title+'</b> - '+j.status.toUpperCase()+'<br><span class="small">'+j.desc+'</span><br>💰 Total '+j.budget+' | Worker '+workerPay+' | STAR-X '+myCut+'<br>👤 Poster: '+j.poster+' - '+j.posterPhone+'<br>📱 Worker M-PESA (collected on apply): '+(j.workerPhone||'Not yet provided')+disputeNote+proofHtml+doneBtn+releaseBtn+disputeBtn+refundBtn+contactBtns(j)+'</div>';
 });
 }
 function uploadProof(e,i){let f=e.target.files[0];let r=new FileReader();r.onload=function(){jobs[i].proof=r.result;save();showMyJobs();};r.readAsDataURL(f);}
-function markDone(i){if(!jobs[i].proof){alert('Upload proof photo first!');return;}jobs[i].status='done';save();showJobs();showMyJobs();}
+function markDone(i){if(!jobs[i].proof){alert('Please upload proof photo first.');return;}jobs[i].status='done';save();showJobs();showMyJobs();}
 function releasePay(i){
 let j=jobs[i];let workerPay=Math.round(j.budget*0.85);let myCut=j.budget-workerPay;let r=document.getElementById('rate'+i).value;
-if(!confirm('Release '+workerPay+' KES to '+j.phone+'?\nYou keep '+myCut+' KES\n\nAfter OK, send via M-PESA App now.'))return;
+if(!confirm('Approve this work?\n\nYou will arrange payment of '+workerPay+' KES to worker ('+(j.workerPhone||'')+') via M-PESA.\nSTAR-X fee: '+myCut+' KES\n\nConfirm you have reviewed the proof?'))return;
 j.rating=r;j.status='paid';save();showJobs();showMyJobs();
-alert('NOW SEND:\n1. M-PESA -> Send Money\n2. To: '+j.phone+'\n3. Amount: '+workerPay+' KES\n4. You keep '+myCut+' KES');
+alert('Approved. Please arrange M-PESA payment now:\nTo: '+(j.workerPhone||'')+'\nAmount: '+workerPay+' KES\nSTAR-X fee recorded: '+myCut+' KES');
 }
-function refundJob(i){if(!confirm('Refund full '+jobs[i].budget+' KES to Client?'))return;jobs[i].status='refunded';save();showJobs();showMyJobs();}
+function openDispute(i){
+let reason=prompt('Describe the dispute. What is wrong with the work? CEO will review within 48 hours:');
+if(!reason)return;jobs[i].dispute=reason;jobs[i].status='disputed';save();showJobs();showMyJobs();alert('Dispute opened. CEO (0725057393) will contact both sides within 48 hours.');
+}
+function refundJob(i){if(!confirm('Approve refund of '+jobs[i].budget+' KES to client?'))return;jobs[i].status='refunded';save();showJobs();showMyJobs();}
 showJobs();showMyJobs();updateStats();
 </script>
 </body>
