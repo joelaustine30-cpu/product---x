@@ -29,7 +29,7 @@ a{color:#25D366;font-weight:bold;text-decoration:none}
 <select id="jobCat"><option value="design">🎨 Design</option><option value="video">🎬 Video</option><option value="writing">✍️ Writing</option><option value="data">📊 Data</option><option value="website">💻 Website</option></select>
 <input id="jobBudget" type="number" placeholder="Budget KES - Client Pays">
 <input id="jobLoc" placeholder="Location e.g. Nairobi">
-<input id="jobPhone" placeholder="Worker M-PESA Number e.g. 0725...">
+<input id="jobPhone" placeholder="Worker M-PESA Number e.g. 0725057393">
 <p class="small" id="preview"></p>
 <button onclick="postJob()">🔒 Post Job + Lock in Escrow</button>
 </div>
@@ -53,11 +53,11 @@ let currentFilter='all';
 let jobs=JSON.parse(localStorage.getItem('hh_jobs')||'null');
 if(!jobs){
 jobs=[
-{title:"Logo for Shop",cat:"design",budget:1500,loc:"Nairobi",phone:"0725000000",status:"open",proof:"",rating:0},
-{title:"Edit TikTok Video",cat:"video",budget:800,loc:"Kisumu",phone:"0725000000",status:"open",proof:"",rating:0},
-{title:"Write CV",cat:"writing",budget:500,loc:"Remote",phone:"0725000000",status:"open",proof:"",rating:0},
-{title:"Enter Data in Excel",cat:"data",budget:1000,loc:"Remote",phone:"0725000000",status:"open",proof:"",rating:0},
-{title:"Fix Website",cat:"website",budget:3000,loc:"Nairobi",phone:"0725000000",status:"open",proof:"",rating:0}
+{title:"Logo for Shop",cat:"design",budget:1500,loc:"Nairobi",phone:"0725057393 ",status:"open",proof:"",rating:0},
+{title:"Edit TikTok Video",cat:"video",budget:800,loc:"Kisumu",phone:"0725057393 ",status:"open",proof:"",rating:0},
+{title:"Write CV",cat:"writing",budget:500,loc:"Remote",phone:"0725057393 ",status:"open",proof:"",rating:0},
+{title:"Enter Data in Excel",cat:"data",budget:1000,loc:"Remote",phone:"0725057393 ",status:"open",proof:"",rating:0},
+{title:"Fix Website",cat:"website",budget:3000,loc:"Nairobi",phone:"0725057393 ",status:"open",proof:"",rating:0}
 ];
 }
 function save(){localStorage.setItem('hh_jobs',JSON.stringify(jobs));updateStats();}
@@ -90,7 +90,7 @@ function applyJob(i){jobs[i].status='taken';save();showJobs();showMyJobs();alert
 function postJob(){
 let t=document.getElementById('jobTitle').value;let c=document.getElementById('jobCat').value;let b=Number(document.getElementById('jobBudget').value);let l=document.getElementById('jobLoc').value;let p=document.getElementById('jobPhone').value;
 if(!t||!b){alert('Add Title + Budget');return;}
-jobs.unshift({title:t,cat:c,budget:b,loc:l||'Nairobi',phone:p||'0725...',status:'open',proof:'',rating:0});
+jobs.unshift({title:t,cat:c,budget:b,loc:l||'Nairobi',phone:p||'0725057393.',status:'open',proof:'',rating:0});
 document.getElementById('jobTitle').value='';document.getElementById('jobBudget').value='';document.getElementById('jobPhone').value='';document.getElementById('preview').innerHTML='';
 save();showJobs();
 }
