@@ -107,7 +107,7 @@ let users=getUsers();
 let found=users.find(x=>(x.username.toLowerCase()===u||x.email.toLowerCase()===u)&&x.password===p);
 if(!found){alert('Wrong username/email or password on this device.');return;}
 localStorage.setItem('starx_current_user',JSON.stringify(found));
-alert('Welcome back, '+found.name+'!');window.location.href='jobs.html';
+alert('Welcome back, '+found.name+'!');window.location.href='profile.html';
 }
 function forgotPass(){
 let u=prompt('Enter your Username or Email to reset (on this device):');
